@@ -480,6 +480,23 @@
   @media (min-width: 1100px) {
     .contact-links { grid-template-columns: 1fr 1fr; }
   }
+
+  /* форма обращений */
+  .pform { display: grid; gap: 14px; max-width: 720px; padding: 20px 16px; background: var(--cream); border-top: 5px solid var(--gold); }
+  .pform .row2 { display: grid; gap: 14px; }
+  .pform label { display: grid; gap: 6px; font: 700 15px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .pform label small { font: 400 13px/1.3 Arial, sans-serif; color: var(--muted); }
+  .pform input, .pform select, .pform textarea { width: 100%; box-sizing: border-box; padding: 12px; font: 17px/1.4 Arial, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 8px; }
+  .pform textarea { min-height: 120px; resize: vertical; }
+  .pform input:focus, .pform select:focus, .pform textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
+  .pform .consent { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.4 Arial, sans-serif; color: var(--ink); }
+  .pform .consent input { width: 22px; height: 22px; flex: none; margin: 0; }
+  .pform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .pform button { justify-self: start; padding: 15px 26px; font: 800 17px/1 Montserrat, Arial, sans-serif; color: #fff; background: var(--navy); border: 0; border-radius: 10px; cursor: pointer; }
+  .pform button:disabled { opacity: .6; cursor: wait; }
+  .pform .pf-status { margin: 0; font: 700 16px/1.4 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .pform .pf-status:empty { display: none; }
+  @media (min-width: 700px) { .pform { padding: 28px 30px; } .pform .row2 { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -546,6 +563,39 @@
           <dd>Вместе с муниципальным советом мы проделали огромную работу по всему городу и в нашем округе тоже, и вы это видите.</dd>
         </dl>
       </details>
+  </section>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem">Сообщите о проблеме</h2>
+    <p class="lead">Яма на дороге, нет освещения, мусор, вода, транспорт? Напишите, что случилось и где. Каждое обращение я получаю сразу и беру в работу в муниципальном совете.</p>
+    <form class="pform" id="problem-form" data-endpoint="" novalidate>
+      <div class="row2">
+        <label>Имя<input name="first" required maxlength="60" autocomplete="given-name"></label>
+        <label>Фамилия<input name="last" required maxlength="60" autocomplete="family-name"></label>
+      </div>
+      <div class="row2">
+        <label>Телефон<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+373 …" minlength="8"></label>
+        <label>Тема<select name="topic">
+          <option value="">Выберите</option>
+          <option>Дороги и тротуары</option>
+          <option>Освещение</option>
+          <option>Вода и канализация</option>
+          <option>Мусор и чистота</option>
+          <option>Бродячие собаки</option>
+          <option>Транспорт</option>
+          <option>Детские сады и школы</option>
+          <option>Социальная помощь</option>
+          <option>Другое</option>
+        </select></label>
+      </div>
+      <label>Округ или район, улица, дом<input name="area" required maxlength="150" autocomplete="street-address"></label>
+      <label>Какая проблема<textarea name="problem" required maxlength="3000"></textarea></label>
+      <label>Что, по-вашему, нужно сделать <small>необязательно</small><textarea name="todo" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent" value="да" required><span>Согласен(на), чтобы муниципальный советник Иван Паня использовал мои данные для работы с этим обращением. Данные не публикуются.</span></label>
+      <button type="submit" data-track="form-submit">Отправить обращение</button>
+      <p class="pf-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <section aria-labelledby="videos">
@@ -1290,7 +1340,7 @@
       <p class="ask">Позвоните или напишите на этот номер:</p>
       <ul>
         <li>узнать о работе совета;</li>
-        <li>рассказать о проблеме в вашем районе;</li>
+        <li>рассказать о проблеме в вашем районе (или <a href="#problem">заполните форму</a>);</li>
         <li>задать вопрос советнику.</li>
       </ul>
     </div>
@@ -1511,6 +1561,26 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-track]:not(.vcard)') : null;
     if (a) hit(a.getAttribute('data-track'), (a.getAttribute('aria-label') || a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), true);
+  });
+})();
+</script>
+<script>
+/* Форма обращений: отправка в Google Apps Script (таблица + документ на Диске + Telegram). Адрес — в data-endpoint. */
+(function () {
+  var f = document.getElementById('problem-form');
+  if (!f) return;
+  var st = f.querySelector('.pf-status'), btn = f.querySelector('button');
+  var PHONE = '+373 79 16 89 17';
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!f.reportValidity()) return;
+    var url = f.getAttribute('data-endpoint');
+    if (!url) { st.textContent = 'Форма скоро заработает. Пока позвоните или напишите: ' + PHONE + '.'; return; }
+    btn.disabled = true; st.textContent = 'Отправляем…';
+    fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+      .then(function () { f.reset(); st.textContent = 'Спасибо! Обращение получено. Я свяжусь с вами по указанному телефону.'; })
+      .catch(function () { st.textContent = 'Не получилось отправить. Проверьте интернет или позвоните: ' + PHONE + '.'; })
+      .then(function () { btn.disabled = false; });
   });
 })();
 </script>
