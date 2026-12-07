@@ -9,7 +9,6 @@
 <meta property="og:description" content="Идеи до 12 декабря, 18:00. Все идеи прозвучат на публичных слушаниях 14 декабря, 10:00, ул. Третьякова, 36. Решение принимает Совет.">
 <meta property="og:site_name" content="Народный бюджет Комрата 2027">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:locale:alternate" content="ro_RO">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ivanpanea.github.io/budget/">
 <meta property="og:image" content="https://ivanpanea.github.io/img/og-budget.jpg">
@@ -45,13 +44,6 @@
   .top { background: var(--navy); color: #fff; border-bottom: 5px solid var(--gold); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 0; }
   .brand { font: 800 13px/1.2 Montserrat, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-  .lang { display: flex; border: 1.5px solid var(--gold); border-radius: 999px; overflow: hidden; flex: none; }
-  .lang button {
-    min-width: 48px; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #fff; cursor: pointer;
-    font: 800 15px/1 Montserrat, Arial, sans-serif;
-  }
-  .lang button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
-  .lang button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
   .hero { padding: 18px 0 24px; }
   .hero h1 { margin: 0; font-weight: 900; font-size: clamp(36px, 11vw, 60px); line-height: .98; text-transform: uppercase; letter-spacing: -.01em; }
   .hero h1 span { display: block; color: var(--gold); }
@@ -204,10 +196,6 @@
   <div class="wrap">
     <div class="bar">
       <span class="brand" data-i18n="brand">Комрат · бюджет 2027</span>
-      <div class="lang" role="group" aria-label="Язык / Limba">
-        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <button type="button" data-lang="ro" aria-pressed="false">RO</button>
-      </div>
     </div>
     <div class="hero">
       <h1><span data-i18n="h1a">Народный</span><span data-i18n="h1b">бюджет 2027</span></h1>
@@ -460,69 +448,14 @@ var T = {
     contactLead: 'На этом номере есть Viber, WhatsApp и Telegram. Идею можно прислать и туда.',
     sign: 'Инициатива муниципального советника Ивана Пани', city: 'Комрат, 2026',
     frame: 'Форма заявки «Народный бюджет»'
-  },
-  ro: {
-    title: 'Bugetul popular Comrat 2027',
-    brand: 'Comrat · bugetul 2027',
-    h1a: 'Bugetul', h1b: 'popular 2027',
-    sub: 'Ce trebuie schimbat pe strada dumneavoastră, în curte, în Comrat? Scrieți-ne. Toate ideile le voi prezenta la audierile publice privind bugetul orașului pe anul 2027.',
-    f1b: 'Audieri publice: 14 decembrie 2026, ora 10:00',
-    f1s: 'str. Tretiakov, 36, sediul primăriei, etajul 1, sala de ședințe',
-    f2b: 'Ideile se primesc până la 12 decembrie, ora 18:00',
-    cta: 'Propune o idee ›', ctaShort: 'Propune o idee',
-    formH: 'Ideea dumneavoastră',
-    formLead: 'Toate câmpurile sunt obligatorii, completarea durează câteva minute.',
-    lgIdea: 'Propunerea dumneavoastră', lTopic: 'Tema', oPick: 'Alegeți tema',
-    o1: 'Drumuri și trotuare', o2: 'Iluminat', o3: 'Curți și locuri de joacă', o4: 'Apă și canalizare', o5: 'Gunoi și curățenie',
-    o6: 'Transport și stații', o7: 'Tineret, sport, cultură', o8: 'Școli și grădinițe', o9: 'Altele',
-    lPlace: 'Unde anume: strada, curtea, cartierul', phPlace: 'De exemplu: str. Lenin, curtea casei 120',
-    lProblem: 'Care este problema', phProblem: 'Ce nu este în regulă acum',
-    lAction: 'Ce trebuie făcut', phAction: 'Ce propuneți să se schimbe, 2–3 propoziții',
-    lgYou: 'Despre dumneavoastră', lgYouS: '(nu se publică)',
-    lName: 'Prenume', lSurname: 'Nume', lPhone: 'Număr de telefon', lAddress: 'Adresa de domiciliu (strada, casa)',
-    consent: 'Sunt de acord cu prelucrarea datelor mele cu caracter personal (prenume, nume, telefon, adresă) doar pentru înregistrarea și examinarea propunerii mele în cadrul „Bugetului popular”. Datele nu se publică și nu se transmit terților. Știu că propunerea se păstrează în serviciul Google și ajunge la Ivan Panea pe Telegram.',
-    send: 'Trimite propunerea', sending: 'Se trimite…',
-    errFields: 'Completați toate câmpurile și bifați acordul.',
-    errNotReady: 'Formularul nu este încă conectat. Trimiteți ideea la +373 79 16 89 17 (Viber, WhatsApp, Telegram).',
-    errSend: 'Nu s-a putut trimite. Verificați internetul și încercați din nou sau scrieți la +373 79 16 89 17.',
-    doneH: 'Propunerea a fost primită', doneP: 'Ideile vor fi prezentate la audierile publice din 14 decembrie. Mulțumim!', again: 'Trimite încă o idee',
-    closed: 'Primirea ideilor s-a încheiat pe 12 decembrie, ora 18:00. Mulțumim tuturor! Toate ideile vor fi prezentate la audierile din 14 decembrie, lista este mai jos.',
-    afterH: 'Spuneți vecinilor',
-    afterP: 'Trimiteți linkul în grupul blocului sau al cartierului. Cu cât suntem mai mulți, cu atât este mai greu să ni se refuze.',
-    share: 'Distribuie', copied: 'Linkul a fost copiat',
-    shareText: 'Bugetul popular Comrat 2027: propuneți ce trebuie schimbat pe strada dumneavoastră. Idei până la 12 decembrie, audieri pe 14 decembrie.',
-    howH: 'Cum funcționează',
-    s1h: 'Scrieți ideea', s1p: 'Ce trebuie făcut și unde anume: strada, curtea, cartierul. Până la 12 decembrie, ora 18:00.',
-    s2h: 'O prezint la audieri', s2p: 'Pe 14 decembrie voi prezenta sinteza tuturor ideilor și voi depune o propunere scrisă. Fără numele și datele dumneavoastră de contact.',
-    s3h: 'Decizia o ia Consiliul', s3p: 'Voi depune ideile ca amendamente la proiectul bugetului și le voi susține. Cum a votat Consiliul fiecare amendament voi publica aici.',
-    honest: 'Aceasta este inițiativa unui consilier municipal, nu un buget participativ oficial al primăriei. Nu promit că totul va fi finanțat. Promit că fiecare idee va fi prezentată și că voi da socoteală pentru fiecare.',
-    ideasH: 'Ideile primite',
-    ideasEmpty: 'Primele idei vor apărea aici în zilele următoare. Se publică doar esența ideii și locul, fără nume, telefoane și adrese.',
-    dataH: 'Datele dumneavoastră',
-    d1t: 'Ce se colectează', d1d: 'Prenumele, numele, numărul de telefon, adresa de domiciliu (strada, casa) și textul ideii.',
-    d2t: 'În ce scop', d2d: 'Doar pentru înregistrarea și examinarea propunerii dumneavoastră în cadrul „Bugetului popular” și, la nevoie, pentru a clarifica detaliile la telefon.',
-    d3t: 'Ce se publică', d3d: 'Doar esența ideii și locul (strada, curtea, cartierul). La fel va fi prezentată și la audieri.',
-    d4t: 'Ce nu se publică', d4d: 'Prenumele, numele, telefonul și adresa. Acestea nu se publică, nu se citesc la audieri și nu se transmit terților.',
-    d5t: 'Unde se păstrează', d5d: 'Într-un tabel Google pe Google Drive-ul meu; notificarea despre propunere îmi vine pe Telegram. Acces am doar eu. În documentul pentru audieri ajung doar tema, locul și esența ideii.',
-    d6t: 'Cum vă retrageți consimțământul', d6d: 'Sunați sau scrieți la +373 79 16 89 17 și voi șterge datele dumneavoastră.',
-    contactH: 'Întrebări și contact',
-    contactLead: 'Pe acest număr sunt Viber, WhatsApp și Telegram. Puteți trimite ideea și acolo.',
-    sign: 'Inițiativa consilierului municipal Ivan Panea', city: 'Comrat, 2026',
-    frame: 'Formularul „Bugetul popular”'
   }
 };
 
 (function () {
   var PAGE = 'https://ivanpanea.github.io/budget/';
   var lang = 'ru';
-  try {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'ro' || q === 'ru') lang = q;
-    else if (localStorage.getItem('budget-lang') === 'ro') lang = 'ro';
-  } catch (e) {}
 
   function plural(n, l) {
-    if (l === 'ro') return n === 1 ? 'zi' : (n === 0 || (n % 100 > 0 && n % 100 < 20)) ? 'zile' : 'de zile';
     var a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней';
   }
@@ -533,10 +466,10 @@ var T = {
   var isClosed = Date.now() >= DEADLINE;
 
   function leftText(l) {
-    if (isClosed) return l === 'ro' ? 'Primirea ideilor s-a încheiat' : 'Приём идей закрыт';
+    if (isClosed) return 'Приём идей закрыт';
     var p = today().split('-'), days = Math.round((Date.UTC(2026, 11, 12) - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 864e5);
-    if (days <= 0) return l === 'ro' ? 'Astăzi este ultima zi!' : 'Сегодня последний день!';
-    return l === 'ro' ? 'Mai sunt ' + days + ' ' + plural(days, l) : 'Осталось ' + days + ' ' + plural(days, l);
+    if (days <= 0) return 'Сегодня последний день!';
+    return 'Осталось ' + days + ' ' + plural(days, l);
   }
 
   var API = /^https:\/\//.test(API_URL) ? API_URL : '';
@@ -598,14 +531,14 @@ var T = {
   }
 
   function setupShare() {
-    var url = PAGE + (lang === 'ro' ? '?lang=ro' : ''), text = T[lang].shareText, e = encodeURIComponent;
+    var url = PAGE, text = T[lang].shareText, e = encodeURIComponent;
     document.getElementById('s-tg').href = 'https://t.me/share/url?url=' + e(url) + '&text=' + e(text);
     document.getElementById('s-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + e(url);
     document.getElementById('s-wa').href = 'https://wa.me/?text=' + e(text + ' ' + url);
     document.getElementById('s-vb').href = 'viber://forward?text=' + e(text + ' ' + url);
   }
   document.getElementById('share').addEventListener('click', function () {
-    var url = PAGE + (lang === 'ro' ? '?lang=ro' : ''), text = T[lang].shareText;
+    var url = PAGE, text = T[lang].shareText;
     if (navigator.share) { navigator.share({ title: T[lang].title, text: text, url: url }).catch(function () {}); return; }
     var done = function () { var c = document.getElementById('copied'); c.hidden = false; setTimeout(function () { c.hidden = true; }, 3000); };
     if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(done, function () { window.prompt('', url); });
@@ -642,19 +575,12 @@ var T = {
     });
     var lg = document.querySelector('[data-i18n="lgYou"]');
     if (lg) lg.innerHTML = t.lgYou + ' <small>' + t.lgYouS + '</small>';
-    Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
-    });
     var count = document.querySelector('[data-i18n="countL"]');
     var n = IDEAS_TOTAL == null ? IDEAS.length : IDEAS_TOTAL;
-    count.textContent = l === 'ro' ? (n === 1 ? 'idee primită' : 'idei primite') : (plural(n, 'ru') === 'день' ? 'идея принята' : plural(n, 'ru') === 'дня' ? 'идеи принято' : 'идей принято');
+    count.textContent = plural(n, 'ru') === 'день' ? 'идея принята' : plural(n, 'ru') === 'дня' ? 'идеи принято' : 'идей принято';
     document.getElementById('left').textContent = leftText(l);
     setupForm(); setupShare();
-    try { localStorage.setItem('budget-lang', l); } catch (e) {}
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
-  });
 
   /* Нижняя кнопка прячется, когда форма на экране. */
   var dock = document.querySelector('.dock'), formSec = document.getElementById('form');

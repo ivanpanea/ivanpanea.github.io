@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Иван Паня — независимый кандидат, округ № 2, Комрат</title>
-<meta name="description" content="Иван Паня, независимый кандидат в Народное Собрание Гагаузии, округ № 2, мун. Комрат. Второй тур выборов — 29 ноября 2026.">
-<meta property="og:title" content="Иван Паня — независимый кандидат, округ № 2">
-<meta property="og:description" content="Независимый кандидат в Народное Собрание Гагаузии. Округ № 2 · мун. Комрат. Второй тур выборов — 29 ноября 2026.">
-<meta property="og:site_name" content="Иван Паня · округ № 2">
+<title>Иван Паня — муниципальный советник, мун. Комрат</title>
+<meta name="description" content="Иван Паня — муниципальный советник муниципия Комрат. Работа в совете, бюджет, отчёты и встречи с жителями.">
+<meta property="og:title" content="Иван Паня — муниципальный советник, мун. Комрат">
+<meta property="og:description" content="Иван Паня — муниципальный советник муниципия Комрат. Работа в совете, бюджет, отчёты и встречи с жителями.">
+<meta property="og:site_name" content="Иван Паня · мун. Комрат">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://ivanpanea.github.io/img/og-5.jpg">
-<meta property="og:image:secure_url" content="https://ivanpanea.github.io/img/og-5.jpg">
+<meta property="og:image" content="https://ivanpanea.github.io/img/og-6.jpg">
+<meta property="og:image:secure_url" content="https://ivanpanea.github.io/img/og-6.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Иван Паня — независимый кандидат, округ № 2, Комрат. Электоральный символ «ИП». Голосуй во втором туре 29 ноября 2026">
+<meta property="og:image:alt" content="Иван Паня — муниципальный советник, мун. Комрат">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ivanpanea.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Иван Паня — независимый кандидат, округ № 2">
-<meta name="twitter:image" content="https://ivanpanea.github.io/img/og-5.jpg">
+<meta name="twitter:title" content="Иван Паня — муниципальный советник, мун. Комрат">
+<meta name="twitter:image" content="https://ivanpanea.github.io/img/og-6.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#012147">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
@@ -494,6 +494,27 @@
   @media (min-width: 1100px) {
     .contact-links { grid-template-columns: 1fr 1fr; }
   }
+  /* форма обращений */
+  .pform { display: grid; gap: 14px; max-width: 720px; padding: 20px 16px; background: var(--cream); border-top: 5px solid var(--gold); }
+  .pform .row2 { display: grid; gap: 14px; }
+  .pform label { display: grid; gap: 6px; font: 700 15px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .pform label small { font: 400 13px/1.3 Arial, sans-serif; color: var(--muted); }
+  .pform input, .pform select, .pform textarea { width: 100%; box-sizing: border-box; padding: 12px; font: 17px/1.4 Arial, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 8px; }
+  .pform textarea { min-height: 120px; resize: vertical; }
+  .pform input:focus, .pform select:focus, .pform textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
+  .pform .consent { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.4 Arial, sans-serif; color: var(--ink); }
+  .pform .consent input { width: 22px; height: 22px; flex: none; margin: 0; }
+  .pform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .pform button { justify-self: start; padding: 15px 26px; font: 800 17px/1 Montserrat, Arial, sans-serif; color: #fff; background: var(--navy); border: 0; border-radius: 10px; cursor: pointer; }
+  .pform button:disabled { opacity: .6; cursor: wait; }
+  .pform .pf-status { margin: 0; font: 700 16px/1.4 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .pform .pf-status:empty { display: none; }
+  @media (min-width: 700px) { .pform { padding: 28px 30px; } .pform .row2 { grid-template-columns: 1fr 1fr; } }
+  /* архив выборов */
+  .archive-head { margin-top: 40px; padding: 26px 16px 18px; background: var(--cream); border-top: 5px solid var(--navy); text-align: center; }
+  .archive-head p { margin: 0 0 6px; font: 800 13px/1.2 Montserrat, Arial, sans-serif; color: var(--gold-text); text-transform: uppercase; letter-spacing: .1em; }
+  .archive-head h2 { margin: 0 0 8px; }
+  .archive-head .lead { margin: 0 auto; max-width: 560px; font: 400 17px/1.5 "PT Serif", Georgia, serif; color: var(--muted); text-transform: none; letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -508,6 +529,175 @@
 </a>
 
 <header>
+  <div class="wrap hero">
+    <div class="kicker">Муниципальный совет Комрата</div>
+    <div class="hero-text">
+      <h1>Иван<br>Паня</h1>
+      <p class="label">Муниципальный советник</p>
+      <p class="district">мун. Комрат</p>
+      <img class="logo" src="img/logo.png" alt="Логотип ИП" width="900" height="398">
+    </div>
+    <img class="photo" src="img/ivan-panea.jpg" alt="Иван Паня" width="720" height="777">
+    <div class="hero-bar"></div>
+  </div>
+  <div class="wrap promo">
+    <p class="tagline">Работа советника начинается рядом с жителями Комрата</p>
+    <!-- Анонс ближайшей встречи. Данные берутся сами из списка «Встречи с жителями» ниже
+         (ближайшая актуальная встреча); метка «Сегодня» / «Завтра» ставится по дате, после встречи
+         карточка скрывается. Здесь править ничего не нужно — только добавлять встречи в список.
+         Видео о дебатах сохранено в video/ivan-panea-debaty-720.mp4 (обложка img/video-poster.jpg),
+         его можно вернуть сюда блоком <div class="video"><video …></div>. -->
+    <article class="announce" aria-labelledby="announce-title">
+      <img class="a-sym" src="img/logo.png" alt="Логотип «ИП»" width="900" height="398">
+      <p class="a-kicker" id="announce-title">Встреча с жителями</p>
+      <p class="a-sub">муниципального советника мун.&nbsp;Комрат</p>
+      <p class="a-who"><small>Муниципальный советник</small>Паня Иван</p>
+      <p class="a-badge" hidden>Сегодня</p>
+      <p class="a-date"><b>31 октября</b><span>суббота</span></p>
+      <p class="a-time">16:00</p>
+      <p class="a-gather" hidden></p>
+      <p class="a-place">Угол улиц Гоголя и Чкалова, у трансформатора</p>
+      <p class="a-text">Приходите, поговорим о проблемах района. Задайте вопросы и расскажите, что нужно исправить.</p>
+      <a class="a-btn" data-track="maps-announce" href="https://www.google.com/maps/search/?api=1&amp;query=46.293212,28.645370" target="_blank" rel="noopener">Как добраться ›</a>
+    </article>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="program" aria-labelledby="program">
+    <h2 id="program">Работа в муниципальном совете</h2>
+    <p class="lead">Я муниципальный советник муниципия Комрат. Вот что уже сделано в совете.</p>
+      <details class="prio done" open data-track="program-done">
+        <summary><span class="pn" aria-hidden="true">✓</span><span class="pt">Что уже сделано в совете<small>проезд детям, питание в садиках, пастбища, премии олимпиадникам и другое</small></span></summary>
+        <dl>
+          <dt>Проезд детям: с 5 до 3 леев</dt>
+          <dd>Когда подняли цену на маршрутки, я спорил с советом. Добился снижения цены проезда для детей от 7 до 12 лет: с 5 до 3 леев.</dd>
+          <dt>Сохранили питание и поваров в детских садах</dt>
+          <dd>Я сам ходил в девятый садик и бегал за добавкой. Когда пришла фирма и решила всё поменять, мы с коллегами и родителями сохранили и питание, и наших поваров.</dd>
+          <dt>Мораторий на продажу пастбищных земель</dt>
+          <dd>Защищаю фермеров и животноводов: инициировал мораторий на продажу пастбищных земель.</dd>
+          <dt>Муниципальные премии школьникам-олимпиадникам</dt>
+          <dd>Разработал Положение о муниципальных премиях детям — победителям олимпиад. Положение принято.</dd>
+          <dt>Бесплатные юридические консультации</dt>
+          <dd>Как юрист бесплатно консультирую: заявления и запросы в примэрию, совет и другие органы власти, какие документы и куда подавать, обжалование решений, вплоть до международных инстанций.</dd>
+          <dt>Отчёты, запросы, ответы</dt>
+          <dd>Требовал отчёты, направлял запросы и добивался ответов.</dd>
+          <dt>Ни одного пропущенного заседания</dt>
+          <dd>За три года не пропустил ни одного заседания.</dd>
+          <dt>Работа по всему городу и в нашем округе</dt>
+          <dd>Вместе с муниципальным советом мы проделали огромную работу по всему городу и в нашем округе тоже, и вы это видите.</dd>
+        </dl>
+      </details>
+  </section>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem">Сообщите о проблеме</h2>
+    <p class="lead">Яма на дороге, нет освещения, мусор, вода, транспорт? Напишите, что случилось и где. Каждое обращение я получаю сразу и беру в работу в муниципальном совете.</p>
+    <form class="pform" id="problem-form" data-endpoint="https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec" novalidate>
+      <div class="row2">
+        <label>Имя<input name="name" required maxlength="60" autocomplete="given-name"></label>
+        <label>Фамилия<input name="surname" required maxlength="60" autocomplete="family-name"></label>
+      </div>
+      <div class="row2">
+        <label>Телефон<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+373 …" minlength="8"></label>
+        <label>Тема<select name="topic" required>
+          <option value="">Выберите</option>
+          <option>Дороги и тротуары</option>
+          <option>Освещение</option>
+          <option>Вода и канализация</option>
+          <option>Мусор и чистота</option>
+          <option>Бродячие собаки</option>
+          <option>Транспорт</option>
+          <option>Детские сады и школы</option>
+          <option>Социальная помощь</option>
+          <option>Другое</option>
+        </select></label>
+      </div>
+      <label>Округ или район, улица, дом<input name="place" required maxlength="150" autocomplete="street-address"></label>
+      <label>Какая проблема<textarea name="problem" required maxlength="3000"></textarea></label>
+      <label>Что, по-вашему, нужно сделать <small>необязательно</small><textarea name="action" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен(на), чтобы муниципальный советник Иван Паня использовал мои данные для работы с этим обращением. Данные не публикуются.</span></label>
+      <button type="submit" data-track="form-submit">Отправить обращение</button>
+      <p class="pf-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="video">
+    <h2 id="video">Следите за моей работой</h2>
+    <p class="lead">Открыто рассказываю, что делаю для Комрата, разбираю проблемы жителей и отвечаю на ваши вопросы. Подпишитесь там, где вам удобно:</p>
+
+    <div class="links social">
+      <a class="btn" data-track="social-facebook" href="https://www.facebook.com/ivan.pana.2025/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1877F2"/><path fill="#fff" d="M17.6 26v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V8.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4h-2.8v3.2h2.8V26h3.4z"/></svg>
+        <span class="txt">Facebook<small>ivan.pana.2025</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" data-track="social-tiktok" href="https://www.tiktok.com/@ivanpanea" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#000"/><path fill="#25F4EE" d="M13.4 14.2v-1.1a7 7 0 0 0-6.2 7 7 7 0 0 0 3 5.7 7 7 0 0 1 3.2-11.6z"/><path fill="#FE2C55" d="M19.6 7.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3v-2.7a4.6 4.6 0 0 1-4.7-5.2z"/><path fill="#fff" d="M18.6 6.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3V11.7a4.6 4.6 0 0 1-4.7-5.2z"/></svg>
+        <span class="txt">TikTok<small>@ivanpanea</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" data-track="social-instagram" href="https://www.instagram.com/panea_vanea/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#ig)"/><rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="21.2" cy="10.8" r="1.3" fill="#fff"/></svg>
+        <span class="txt">Instagram<small>panea_vanea</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" data-track="social-telegram" href="https://t.me/IvanPanea" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#29A9EB"/><path fill="#fff" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
+        <span class="txt">Telegram<small>t.me/IvanPanea</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">Звоните и обращайтесь</h2>
+    <div class="contact-grid">
+    <div class="steps contact">
+      <a class="phone" data-track="call-number" href="tel:+37379168917">+373 79 16 89 17</a>
+      <p>На этом номере есть Viber, WhatsApp и Telegram.</p>
+      <p class="ask">Позвоните или напишите на этот номер:</p>
+      <ul>
+        <li>узнать о программе;</li>
+        <li>рассказать о проблеме в вашем районе;</li>
+        <li>задать вопрос муниципальному советнику.</li>
+      </ul>
+    </div>
+    <div class="links contact-links">
+      <a class="btn btn-call" data-track="call-button" href="tel:+37379168917">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d89230"/><path fill="#fff" d="M12.2 8.5l1.7 3.6c.2.5.1 1-.3 1.4l-1.3 1.2a10 10 0 0 0 5 5l1.2-1.3c.4-.4.9-.5 1.4-.3l3.6 1.7c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9A15 15 0 0 1 7.6 9.4c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.7z"/></svg>
+        <span class="txt">Позвонить<small>+373 79 16 89 17</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn btn-viber" data-track="viber-button" href="viber://chat?number=%2B37379168917">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7360F2"/><path fill="#fff" d="M16 7.5c-4.9 0-8.3 2.6-8.3 7.4 0 2.8 1.1 4.6 2.9 5.7v3.4l3-2.4c.8.2 1.6.2 2.4.2 4.9 0 8.3-2.6 8.3-7 0-4.7-3.4-7.3-8.3-7.3zm3.6 9.9c-.3.6-1.1 1.1-1.7 1-2.7-.6-5.1-3-5.7-5.6-.1-.6.4-1.4 1-1.7.3-.2.7-.1.9.2l.8 1.2c.2.3.1.7-.2.9l-.4.3c.4 1.1 1.3 2 2.4 2.4l.3-.4c.2-.3.6-.4.9-.2l1.2.8c.4.3.5.7.5 1.1z"/></svg>
+        <span class="txt">Написать в Viber<small>+373 79 16 89 17</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn btn-wa" data-track="whatsapp-button" href="https://wa.me/37379168917" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M16 7.6a8.3 8.3 0 0 0-7.1 12.6L7.8 24.3l4.2-1.1A8.3 8.3 0 1 0 16 7.6zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-.9.1-1.5-.1-3.1-1-5-4-5.2-4.2-.2-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+        <span class="txt">Написать в WhatsApp<small>+373 79 16 89 17</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn btn-tg" data-track="telegram-button" href="https://t.me/+37379168917" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#29A9EB"/><path fill="#fff" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
+        <span class="txt">Написать в Telegram<small>+373 79 16 89 17</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+    </div>
+  </section>
+</main>
+
+<section class="archive-head" aria-labelledby="archive">
+  <p>Архив</p>
+  <h2 id="archive">Выборы в Народное Собрание Гагаузии · 2026</h2>
+  <p class="lead">Моя предвыборная программа, листовка, видео и отчёты о встречах с избирателями округа № 2.</p>
+</section>
+
+<div class="archive-hero">
   <div class="wrap hero">
     <div class="kicker">Выборы в Народное Собрание Гагаузии</div>
     <div class="hero-text">
@@ -529,34 +719,12 @@
       <p class="hb-foot">Ищите в бюллетене символ «ИП»</p>
     </div>
   </div>
-  <div class="wrap promo">
-    <p class="tagline">Работа депутата начинается рядом с жителями Гагаузии</p>
-    <!-- Анонс ближайшей встречи. Данные берутся сами из списка «Встречи с жителями» ниже
-         (ближайшая актуальная встреча); метка «Сегодня» / «Завтра» ставится по дате, после встречи
-         карточка скрывается. Здесь править ничего не нужно — только добавлять встречи в список.
-         Видео о дебатах сохранено в video/ivan-panea-debaty-720.mp4 (обложка img/video-poster.jpg),
-         его можно вернуть сюда блоком <div class="video"><video …></div>. -->
-    <article class="announce" aria-labelledby="announce-title">
-      <img class="a-sym" src="img/logo.png" alt="Электоральный символ «ИП»" width="900" height="398">
-      <p class="a-kicker" id="announce-title">Встреча с избирателями</p>
-      <p class="a-sub">кандидата в депутаты от округа №&nbsp;2</p>
-      <p class="a-who"><small>Независимый кандидат</small>Паня Иван</p>
-      <p class="a-badge" hidden>Сегодня</p>
-      <p class="a-date"><b>31 октября</b><span>суббота</span></p>
-      <p class="a-time">16:00</p>
-      <p class="a-gather" hidden></p>
-      <p class="a-place">Угол улиц Гоголя и Чкалова, у трансформатора</p>
-      <p class="a-text">Приходите, поговорим о проблемах района. Задайте вопросы и расскажите, что нужно исправить.</p>
-      <a class="a-btn" data-track="maps-announce" href="https://www.google.com/maps/search/?api=1&amp;query=46.293212,28.645370" target="_blank" rel="noopener">Как добраться ›</a>
-      <p class="a-sign" hidden><b>Голосуй</b> за Ивана Паня · 29 ноября</p>
-    </article>
-  </div>
-</header>
+</div>
 
-<main class="wrap">
+<div class="wrap">
 
-  <section class="program" aria-labelledby="program">
-    <h2 id="program">Моя предвыборная программа</h2>
+  <section class="program" aria-labelledby="program-2026">
+    <h2 id="program-2026">Моя предвыборная программа</h2>
     <p class="lead">Пять приоритетов и то, что уже сделано за 3 года в совете Комрата.</p>
     <ul class="prog-facts">
       <li><b>29 ноября</b> — второй тур выборов в Народное Собрание Гагаузии</li>
@@ -1379,34 +1547,6 @@
     </div>
   </section>
 
-  <section aria-labelledby="video">
-    <h2 id="video">Следите за моей работой</h2>
-    <p class="lead">Открыто рассказываю, что делаю для округа, разбираю проблемы жителей и отвечаю на ваши вопросы. Подпишитесь там, где вам удобно:</p>
-
-    <div class="links social">
-      <a class="btn" data-track="social-facebook" href="https://www.facebook.com/ivan.pana.2025/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1877F2"/><path fill="#fff" d="M17.6 26v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V8.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4h-2.8v3.2h2.8V26h3.4z"/></svg>
-        <span class="txt">Facebook<small>ivan.pana.2025</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" data-track="social-tiktok" href="https://www.tiktok.com/@ivanpanea" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#000"/><path fill="#25F4EE" d="M13.4 14.2v-1.1a7 7 0 0 0-6.2 7 7 7 0 0 0 3 5.7 7 7 0 0 1 3.2-11.6z"/><path fill="#FE2C55" d="M19.6 7.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3v-2.7a4.6 4.6 0 0 1-4.7-5.2z"/><path fill="#fff" d="M18.6 6.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3V11.7a4.6 4.6 0 0 1-4.7-5.2z"/></svg>
-        <span class="txt">TikTok<small>@ivanpanea</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" data-track="social-instagram" href="https://www.instagram.com/panea_vanea/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#ig)"/><rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="21.2" cy="10.8" r="1.3" fill="#fff"/></svg>
-        <span class="txt">Instagram<small>panea_vanea</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn" data-track="social-telegram" href="https://t.me/IvanPanea" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#29A9EB"/><path fill="#fff" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
-        <span class="txt">Telegram<small>t.me/IvanPanea</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-    </div>
-  </section>
-
   <section aria-labelledby="about">
     <h2 id="about">Гагаузия — наш родной дом!</h2>
     <div class="about">
@@ -1418,44 +1558,8 @@
     </div>
   </section>
 
-  <section aria-labelledby="contact">
-    <h2 id="contact">Звоните и обращайтесь</h2>
-    <div class="contact-grid">
-    <div class="steps contact">
-      <a class="phone" data-track="call-number" href="tel:+37379168917">+373 79 16 89 17</a>
-      <p>На этом номере есть Viber, WhatsApp и Telegram.</p>
-      <p class="ask">Позвоните или напишите на этот номер:</p>
-      <ul>
-        <li>узнать о программе;</li>
-        <li>рассказать о проблеме в вашем районе;</li>
-        <li>задать вопрос кандидату.</li>
-      </ul>
-    </div>
-    <div class="links contact-links">
-      <a class="btn btn-call" data-track="call-button" href="tel:+37379168917">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d89230"/><path fill="#fff" d="M12.2 8.5l1.7 3.6c.2.5.1 1-.3 1.4l-1.3 1.2a10 10 0 0 0 5 5l1.2-1.3c.4-.4.9-.5 1.4-.3l3.6 1.7c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9A15 15 0 0 1 7.6 9.4c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.7z"/></svg>
-        <span class="txt">Позвонить<small>+373 79 16 89 17</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn btn-viber" data-track="viber-button" href="viber://chat?number=%2B37379168917">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7360F2"/><path fill="#fff" d="M16 7.5c-4.9 0-8.3 2.6-8.3 7.4 0 2.8 1.1 4.6 2.9 5.7v3.4l3-2.4c.8.2 1.6.2 2.4.2 4.9 0 8.3-2.6 8.3-7 0-4.7-3.4-7.3-8.3-7.3zm3.6 9.9c-.3.6-1.1 1.1-1.7 1-2.7-.6-5.1-3-5.7-5.6-.1-.6.4-1.4 1-1.7.3-.2.7-.1.9.2l.8 1.2c.2.3.1.7-.2.9l-.4.3c.4 1.1 1.3 2 2.4 2.4l.3-.4c.2-.3.6-.4.9-.2l1.2.8c.4.3.5.7.5 1.1z"/></svg>
-        <span class="txt">Написать в Viber<small>+373 79 16 89 17</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn btn-wa" data-track="whatsapp-button" href="https://wa.me/37379168917" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M16 7.6a8.3 8.3 0 0 0-7.1 12.6L7.8 24.3l4.2-1.1A8.3 8.3 0 1 0 16 7.6zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-.9.1-1.5-.1-3.1-1-5-4-5.2-4.2-.2-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>
-        <span class="txt">Написать в WhatsApp<small>+373 79 16 89 17</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a class="btn btn-tg" data-track="telegram-button" href="https://t.me/+37379168917" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#29A9EB"/><path fill="#fff" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
-        <span class="txt">Написать в Telegram<small>+373 79 16 89 17</small></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-    </div>
-    </div>
-  </section>
-</main>
+</div>
+
 
 <section class="vote" aria-labelledby="vote" hidden>
   <div class="wrap">
@@ -1662,6 +1766,34 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-track]:not(.vcard)') : null;
     if (a) hit(a.getAttribute('data-track'), (a.getAttribute('aria-label') || a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), true);
+  });
+})();
+</script>
+<script>
+/* «Сообщите о проблеме»: тот же Google Apps Script, что и у «Народного бюджета» (таблица + документ + Telegram). */
+(function () {
+  var f = document.getElementById('problem-form');
+  if (!f) return;
+  var st = f.querySelector('.pf-status'), btn = f.querySelector('button'), t0 = Date.now();
+  var PHONE = '+373 79 16 89 17';
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!f.reportValidity()) return;
+    var d = new URLSearchParams(new FormData(f));
+    d.set('address', d.get('place') || '');
+    if (!(d.get('action') || '').trim()) d.set('action', '—');
+    d.set('t', String(Date.now() - t0));
+    d.set('source', 'problem');
+    btn.disabled = true; st.textContent = 'Отправляем…';
+    fetch(f.getAttribute('data-endpoint'), { method: 'POST', body: d })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('fail');
+        f.reset(); t0 = Date.now();
+        st.textContent = 'Спасибо! Обращение' + (res.n ? ' № ' + res.n : '') + ' получено. Я свяжусь с вами по указанному телефону.';
+      })
+      .catch(function () { st.textContent = 'Не получилось отправить. Проверьте интернет или позвоните: ' + PHONE + '.'; })
+      .then(function () { btn.disabled = false; });
   });
 })();
 </script>
