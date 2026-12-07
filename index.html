@@ -49,6 +49,21 @@
   .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
   h1, h2, h3, .btn, .kicker, .label { font-family: Montserrat, Arial, sans-serif; }
 
+  /* ---------- Баннер «Народный бюджет» ---------- */
+  .budget-banner { display: block; background: var(--navy); color: #fff; text-decoration: none; border-bottom: 5px solid var(--gold); }
+  .budget-banner:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .bb-in { display: grid; gap: 6px; max-width: 560px; margin: 0 auto; padding: 16px 16px 18px; text-align: center; }
+  .bb-kick { font: 800 13px/1.2 Montserrat, Arial, sans-serif; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; }
+  .bb-title { font: 900 clamp(24px, 7.4vw, 34px)/1.1 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  .bb-sub { font: 700 15px/1.35 Montserrat, Arial, sans-serif; color: #dfe5ee; }
+  .bb-btn { display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 8px; border-radius: 12px;
+    background: var(--gold); color: var(--navy); font: 900 18px/1 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  @media (min-width: 900px) {
+    .bb-in { max-width: 1040px; padding: 18px 24px; grid-template-columns: 1fr auto; grid-template-areas: "k b" "t b" "s b"; text-align: left; column-gap: 32px; }
+    .bb-kick { grid-area: k; } .bb-title { grid-area: t; } .bb-sub { grid-area: s; }
+    .bb-btn { grid-area: b; align-self: center; margin: 0; padding: 0 28px; }
+  }
+
   /* ---------- Шапка ---------- */
   .hero {
     display: grid; grid-template-columns: 1fr 50%; column-gap: 6px; row-gap: 0; align-items: end;
@@ -483,6 +498,15 @@
 </head>
 <body>
 
+<a class="budget-banner" href="budget/" data-track="budget-banner">
+  <span class="bb-in">
+    <span class="bb-kick">Новое · Комрат</span>
+    <span class="bb-title">Народный бюджет Комрата 2027</span>
+    <span class="bb-sub">Идеи до 12 декабря, 18:00. Слушания 14 декабря, 10:00, ул. Третьякова, 36</span>
+    <span class="bb-btn">Предложить идею ›</span>
+  </span>
+</a>
+
 <header>
   <div class="wrap hero">
     <div class="kicker">Выборы в Народное Собрание Гагаузии</div>
@@ -494,7 +518,8 @@
     </div>
     <img class="photo" src="img/ivan-panea.jpg" alt="Иван Паня" width="720" height="777">
     <div class="hero-bar"></div>
-    <div class="number hero-ballot">
+    <!-- Выборы прошли: призыв голосовать скрыт атрибутом hidden (убрать hidden, чтобы вернуть). -->
+    <div class="number hero-ballot" hidden>
       <p class="hb-title">Голосуй за Ивана Паня!<span>Второй тур выборов · 29&nbsp;ноября 2026</span></p>
       <div class="pb-me">
         <img class="pb-sym" src="img/logo.png" alt="Электоральный символ «ИП»" width="900" height="398">
@@ -523,7 +548,7 @@
       <p class="a-place">Угол улиц Гоголя и Чкалова, у трансформатора</p>
       <p class="a-text">Приходите, поговорим о проблемах района. Задайте вопросы и расскажите, что нужно исправить.</p>
       <a class="a-btn" data-track="maps-announce" href="https://www.google.com/maps/search/?api=1&amp;query=46.293212,28.645370" target="_blank" rel="noopener">Как добраться ›</a>
-      <p class="a-sign"><b>Голосуй</b> за Ивана Паня · 29 ноября</p>
+      <p class="a-sign" hidden><b>Голосуй</b> за Ивана Паня · 29 ноября</p>
     </article>
   </div>
 </header>
@@ -1432,7 +1457,7 @@
   </section>
 </main>
 
-<section class="vote" aria-labelledby="vote">
+<section class="vote" aria-labelledby="vote" hidden>
   <div class="wrap">
     <h2 id="vote">Голосуй за Ивана Паня!</h2>
     <p class="date">Второй тур · 29 ноября 2026 · ваш кандидат в бюллетене:</p>
