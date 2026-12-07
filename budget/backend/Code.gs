@@ -83,7 +83,8 @@ function removeTests() {
   for (var r = sh.getLastRow(); r >= 2; r--) {
     if (/^ТЕСТ/.test(String(sh.getRange(r, 8).getValue()))) sh.deleteRow(r);
   }
-  var doc = DocumentApp.openById(prop_('DOC_ID')), b = doc.getBody();
+  try { var doc = DocumentApp.openById(prop_('DOC_ID')), b = doc.getBody(); }
+  catch (err) { Logger.log('Документ не открылся, пересоберите его функцией rebuildDoc: ' + err); return; }
   b.appendParagraph(' '); // последний абзац документа удалить нельзя — оставляем пустой хвост
   var ps = b.getParagraphs();
   for (var i = ps.length - 2; i >= 0; i--) {
@@ -93,6 +94,35 @@ function removeTests() {
     }
   }
   doc.saveAndClose();
+}
+
+/** Пересобирает документ для слушаний из Таблицы (без личных данных) и переключает DOC_ID на новый документ. */
+function rebuildDoc() {
+  var sh = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheets()[0];
+  var doc = DocumentApp.create('Народный бюджет 2027 — предложения жителей (для слушаний)');
+  var b = doc.getBody();
+  var h = b.getParagraphs()[0];
+  h.setText('Предложения жителей мун. Комрат к проекту бюджета на 2027 год');
+  h.setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  b.appendParagraph('Собраны в рамках инициативы «Народный бюджет» муниципального советника Ивана Пани ' +
+    '(8–12 декабря 2026). Публичные слушания: 14 декабря 2026, 10:00. Личные данные заявителей не приводятся; ' +
+    'заявки с именами и телефонами хранятся отдельно.');
+  var last = sh.getLastRow();
+  if (last > 1) {
+    sh.getRange(2, 1, last - 1, HEAD.length).getValues().forEach(function (r) {
+      if (/^ТЕСТ/.test(String(r[7]))) return;
+      addIdea_(b, r[1], unsafe_(r[7]), unsafe_(r[6]), unsafe_(r[8]), unsafe_(r[9]));
+    });
+  }
+  doc.saveAndClose();
+  setProp_('DOC_ID', doc.getId());
+  Logger.log('Новый документ: https://docs.google.com/document/d/' + doc.getId());
+}
+
+function addIdea_(b, n, place, topic, problem, action) {
+  b.appendParagraph('№ ' + n + '. ' + place + ' · ' + topic).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  b.appendParagraph('Проблема: ' + problem);
+  b.appendParagraph('Предложение: ' + action);
 }
 
 /** Приём заявки с сайта. */
@@ -121,14 +151,18 @@ function doPost(e) {
                   safe_(f.place), safe_(f.problem), safe_(f.action), f.lang, false]);
     sh.getRange(sh.getLastRow(), COL_PUBLISH).insertCheckboxes();
 
-    var doc = DocumentApp.openById(prop_('DOC_ID'));
-    var b = doc.getBody();
-    b.appendParagraph('№ ' + n + '. ' + f.place + ' · ' + f.topic).setHeading(DocumentApp.ParagraphHeading.HEADING3);
-    b.appendParagraph('Проблема: ' + f.problem);
-    b.appendParagraph('Предложение: ' + f.action);
-    doc.saveAndClose();
   } finally {
     lock.releaseLock();
+  }
+
+  var docWarn = '';
+  try {
+    var doc = DocumentApp.openById(prop_('DOC_ID'));
+    addIdea_(doc.getBody(), n, f.place, f.topic, f.problem, f.action);
+    doc.saveAndClose();
+  } catch (err) {
+    console.error('Документ: ' + err); // заявка уже в Таблице; документ можно пересобрать функцией rebuildDoc
+    docWarn = '\n\n⚠️ В документ для слушаний не записано — запустите rebuildDoc.';
   }
 
   try {
@@ -141,7 +175,7 @@ function doPost(e) {
       '📌 <b>' + esc_(f.topic) + '</b>\n' +
       '📍 ' + esc_(f.place) + '\n' +
       '❗ ' + esc_(f.problem) + '\n' +
-      '✅ ' + esc_(f.action));
+      '✅ ' + esc_(f.action) + docWarn);
   } catch (err) {
     console.error('Telegram: ' + err); // заявка уже сохранена, сайт получит «принято»
   }
