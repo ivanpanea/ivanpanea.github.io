@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Народный бюджет Комрата 2027</title>
+<meta name="description" content="Предложите, что изменить на вашей улице, во дворе, в Комрате. Идеи до 12 декабря, 18:00. Публичные слушания по бюджету 2027: 14 декабря, 10:00, ул. Третьякова, 36.">
+<meta property="og:title" content="Народный бюджет Комрата 2027 · Предложите идею">
+<meta property="og:description" content="Идеи до 12 декабря, 18:00. Все идеи прозвучат на публичных слушаниях 14 декабря, 10:00, ул. Третьякова, 36. Решение принимает Совет.">
+<meta property="og:site_name" content="Народный бюджет Комрата 2027">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ivanpanea.github.io/budget/">
+<meta property="og:image" content="https://ivanpanea.github.io/img/og-budget.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Народный бюджет Комрата 2027. Идеи до 12 декабря. Слушания 14 декабря, 10:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ivanpanea.github.io/img/og-budget.jpg">
+<meta name="theme-color" content="#012147">
+<link rel="icon" type="image/png" sizes="512x512" href="../img/icon-512.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #012147; --navy-2: #0b2d5a; --gold: #d89230; --gold-text: #8a5a0f;
+    --cream: #faf3e8; --ink: #1b2433; --muted: #4a5568; --line: #e6dccb; --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.5 "PT Serif", Georgia, serif;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, .btn, .kicker { font-family: Montserrat, Arial, sans-serif; }
+  a { color: var(--navy); }
+
+  /* ---------- Шапка ---------- */
+  .top { background: var(--navy); color: #fff; border-bottom: 5px solid var(--gold); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 0; }
+  .brand { font: 800 13px/1.2 Montserrat, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  .lang { display: flex; border: 1.5px solid var(--gold); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    min-width: 48px; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #fff; cursor: pointer;
+    font: 800 15px/1 Montserrat, Arial, sans-serif;
+  }
+  .lang button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
+  .lang button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .hero { padding: 18px 0 24px; }
+  .hero h1 { margin: 0; font-weight: 900; font-size: clamp(36px, 11vw, 60px); line-height: .98; text-transform: uppercase; letter-spacing: -.01em; }
+  .hero h1 span { display: block; color: var(--gold); }
+  .hero .sub { margin: 14px 0 0; font-size: 18px; color: #e3e8f0; }
+
+  .facts { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .facts li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(216,146,48,.55); }
+  .facts svg { width: 44px; height: 44px; }
+  .facts b { display: block; font: 900 18px/1.2 Montserrat, Arial, sans-serif; color: #fff; }
+  .facts span { display: block; margin-top: 2px; font: 700 15px/1.35 Montserrat, Arial, sans-serif; color: #dfe5ee; }
+  .facts li.deadline { background: var(--gold); border-color: var(--gold); }
+  .facts li.deadline b, .facts li.deadline span { color: var(--navy); }
+
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    min-height: 64px; margin-top: 18px; padding: 14px 20px; border-radius: 14px; border: 0;
+    background: var(--gold); color: var(--navy); text-decoration: none; cursor: pointer;
+    font: 900 20px/1.1 Montserrat, Arial, sans-serif; text-transform: uppercase; letter-spacing: .02em;
+    box-shadow: 0 8px 22px rgba(0,0,0,.25);
+  }
+  .cta:active { transform: scale(.985); }
+  .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .left { margin: 10px 0 0; text-align: center; font: 800 15px/1.3 Montserrat, Arial, sans-serif; color: var(--gold); }
+
+  /* ---------- Секции ---------- */
+  section { padding: 30px 0 6px; }
+  h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; color: var(--navy); text-transform: uppercase; line-height: 1.15; }
+  .lead { margin: 0 0 16px; color: var(--muted); font-size: 17px; }
+
+  /* ---------- Форма ---------- */
+  .idea-form fieldset { margin: 0 0 16px; padding: 16px 14px 4px; border: 2px solid var(--navy); border-radius: 14px; }
+  .idea-form legend { padding: 0 8px; font: 900 16px/1.2 Montserrat, Arial, sans-serif; color: var(--navy); text-transform: uppercase; }
+  .idea-form legend small { font-weight: 700; font-size: 13px; color: var(--gold-text); text-transform: none; }
+  .f { display: block; margin: 0 0 14px; }
+  .f > span { display: block; margin-bottom: 6px; font: 800 15px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .f input, .f select, .f textarea {
+    display: block; width: 100%; min-height: 52px; padding: 12px 14px; border: 2px solid #c9d2e3; border-radius: 10px;
+    background: #fff; color: var(--ink); font: 400 17px/1.4 "PT Serif", Georgia, serif; -webkit-appearance: none; appearance: none;
+  }
+  .f select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23012147' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 40px; }
+  .f textarea { min-height: 96px; resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216,146,48,.3); }
+  .was-checked .f :invalid { border-color: #c0392b; }
+  .two { display: grid; gap: 0 12px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; margin: 0 0 6px; padding: 14px; background: var(--cream); border-radius: 12px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  .consent input { width: 26px; height: 26px; margin: 0; accent-color: var(--navy); }
+  .was-checked .consent input:invalid + span { color: #c0392b; }
+  .form-err { margin: 12px 0 0; padding: 12px 14px; border-left: 5px solid #c0392b; background: #fdf0ee; font: 700 16px/1.4 Montserrat, Arial, sans-serif; color: #8e2a1f; }
+  .cta:disabled { opacity: .6; cursor: wait; }
+  .done { padding: 22px 18px; border-radius: 14px; background: var(--navy); color: #fff; text-align: center; border: 3px solid var(--gold); }
+  .done:focus { outline: none; }
+  .done-n { margin: 0; font: 900 44px/1 Montserrat, Arial, sans-serif; color: var(--gold); }
+  .done h3 { margin: 8px 0 6px; font: 900 22px/1.2 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  .done p { margin: 0 0 16px; font-size: 17px; color: #dfe5ee; }
+  @media (min-width: 520px) { .two { grid-template-columns: 1fr 1fr; } }
+  .closed { margin: 0; padding: 18px; background: var(--cream); border-left: 5px solid var(--gold); font: 800 17px/1.45 Montserrat, Arial, sans-serif; color: var(--navy); }
+
+  .after { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--cream); border: 2px solid var(--gold); }
+  .after h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; color: var(--navy); }
+  .after p { margin: 0 0 12px; font-size: 17px; }
+  .share-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .share-row a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; text-decoration: none; color: #fff; font: 800 13px/1 Montserrat, Arial, sans-serif; }
+  .share-row .s-tg { background: #229ED9; } .share-row .s-fb { background: #1877F2; }
+  .share-row .s-wa { background: #1DA851; } .share-row .s-vb { background: #665CAC; }
+  @media (max-width: 400px) { .share-row { grid-template-columns: 1fr 1fr; } }
+  .copied { margin: 8px 0 0 !important; font: 700 15px Montserrat, Arial, sans-serif; color: var(--gold-text); }
+
+  /* ---------- Кнопки ---------- */
+  .links { display: grid; gap: 12px; }
+  .btn {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    min-height: 60px; padding: 12px 18px; border-radius: 14px; cursor: pointer;
+    text-decoration: none; color: #fff; font-weight: 800; font-size: 17px; text-align: left;
+    background: var(--navy); border: 2px solid var(--navy);
+  }
+  .btn:hover { background: var(--navy-2); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn svg { width: 30px; height: 30px; flex: none; }
+  .btn .txt { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+  .btn small { font-weight: 600; font-size: 14px; opacity: .85; margin-top: 3px; }
+  .btn .arrow { color: var(--gold); font-size: 22px; }
+  .btn-light { background: #fff; color: var(--navy); border-color: var(--line); }
+  .btn-light:hover { background: #f6f6fb; }
+
+  /* ---------- Шаги ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; padding-top: 4px; }
+  .steps li::before {
+    counter-increment: s; content: counter(s); width: 44px; height: 44px; display: grid; place-items: center;
+    background: var(--navy); color: var(--gold); font: 900 22px Montserrat, Arial, sans-serif;
+  }
+  .steps h3 { margin: 2px 0 4px; font-size: 17px; font-weight: 900; color: var(--navy); text-transform: uppercase; line-height: 1.25; }
+  .steps p { margin: 0; font-size: 17px; }
+  .honest { margin: 10px 0 0; padding: 14px 16px; background: var(--cream); border-left: 5px solid var(--gold); font-size: 16px; }
+
+  /* ---------- Идеи ---------- */
+  .count { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; padding: 14px 18px; background: var(--navy); color: #fff; border-radius: 12px; }
+  .count b { font: 900 44px/1 Montserrat, Arial, sans-serif; color: var(--gold); }
+  .count span { font: 800 16px/1.3 Montserrat, Arial, sans-serif; }
+  .ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ideas li { padding: 12px 14px; border: 2px solid var(--line); border-left: 5px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .ideas .place { display: block; font: 800 14px/1.3 Montserrat, Arial, sans-serif; color: var(--gold-text); text-transform: uppercase; letter-spacing: .03em; }
+  .ideas .what { display: block; margin-top: 4px; font-size: 17px; line-height: 1.45; }
+  .ideas-empty { margin: 0; padding: 14px 16px; background: var(--cream); border-left: 5px solid var(--gold); font-size: 16px; }
+
+  /* ---------- Данные ---------- */
+  .data { margin: 0; padding: 0; }
+  .data dt { margin-top: 14px; padding-left: 12px; border-left: 4px solid var(--gold); font: 800 16px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .data dt:first-child { margin-top: 0; }
+  .data dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+
+  /* ---------- Контакты ---------- */
+  .phone { display: flex; align-items: center; min-height: 48px; margin: 0 0 4px; font: 900 clamp(26px, 8vw, 34px)/1.1 Montserrat, Arial, sans-serif; color: var(--navy); text-decoration: none; white-space: nowrap; }
+  .social { margin-top: 16px; }
+
+  footer { margin-top: 36px; padding: 20px 0 28px; border-top: 4px solid var(--gold); background: var(--navy); color: #dfe5ee; text-align: center; font: 700 15px/1.5 Montserrat, Arial, sans-serif; }
+  footer b { color: #fff; }
+
+  /* ---------- Нижняя панель ---------- */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 56px; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgba(1,33,71,.10); transition: transform .2s ease; }
+  .dock.away { transform: translateY(110%); }
+  .dock a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 14px; text-decoration: none; font: 900 17px/1 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  .dock .go { background: var(--gold); color: var(--navy); }
+  .dock .call { background: var(--navy); color: #fff; }
+  .dock .call svg { width: 24px; height: 24px; }
+  .dock a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  @media (min-width: 900px) {
+    body { padding-bottom: 0; }
+    .dock { display: none; }
+    .wrap { max-width: 760px; padding: 0 24px; }
+    .hero { padding: 28px 0 36px; }
+    .hero h1 { font-size: 72px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .cta { max-width: 420px; margin-left: auto; margin-right: auto; }
+    section { padding-top: 44px; }
+    h2 { font-size: 26px; }
+    .form-box iframe { height: 1500px; }
+    .social { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <span class="brand" data-i18n="brand">Комрат · бюджет 2027</span>
+      <div class="lang" role="group" aria-label="Язык / Limba">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+      </div>
+    </div>
+    <div class="hero">
+      <h1><span data-i18n="h1a">Народный</span><span data-i18n="h1b">бюджет 2027</span></h1>
+      <p class="sub" data-i18n="sub">Что нужно изменить на вашей улице, во дворе, в Комрате? Напишите. Все идеи я представлю на публичных слушаниях по бюджету города на 2027 год.</p>
+      <ul class="facts">
+        <li>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="9" width="34" height="30" rx="3" fill="none" stroke="#d89230" stroke-width="2.5"/><path d="M5 17h34M14 5v8M30 5v8" stroke="#d89230" stroke-width="2.5" stroke-linecap="round"/><text x="22" y="33" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="13" fill="#fff">14</text></svg>
+          <div><b data-i18n="f1b">Публичные слушания: 14 декабря 2026, 10:00</b><span data-i18n="f1s">ул. Третьякова, 36, здание примэрии, 1 этаж, зал заседаний</span></div>
+        </li>
+        <li class="deadline">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#012147" stroke-width="2.5"/><path d="M22 12v10l7 5" fill="none" stroke="#012147" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <div><b data-i18n="f2b">Идеи принимаются до 12 декабря, 18:00</b><span id="left" data-i18n-skip></span></div>
+        </li>
+      </ul>
+      <a class="cta" href="#form" data-track="budget-cta-top" data-i18n="cta">Предложить идею ›</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="form" aria-labelledby="form-h">
+    <h2 id="form-h" data-i18n="formH">Ваша идея</h2>
+    <form id="idea-form" class="idea-form" novalidate>
+      <p class="lead" data-i18n="formLead">Все поля обязательны, заполнение займёт пару минут.</p>
+
+      <fieldset>
+        <legend data-i18n="lgIdea">Ваше предложение</legend>
+        <label class="f"><span data-i18n="lTopic">Тема</span>
+          <select name="topic" required>
+            <option value="" data-i18n="oPick">Выберите тему</option>
+            <option value="Дороги и тротуары" data-i18n="o1">Дороги и тротуары</option>
+            <option value="Освещение" data-i18n="o2">Освещение</option>
+            <option value="Дворы и детские площадки" data-i18n="o3">Дворы и детские площадки</option>
+            <option value="Вода и канализация" data-i18n="o4">Вода и канализация</option>
+            <option value="Мусор и чистота" data-i18n="o5">Мусор и чистота</option>
+            <option value="Транспорт и остановки" data-i18n="o6">Транспорт и остановки</option>
+            <option value="Молодёжь, спорт, культура" data-i18n="o7">Молодёжь, спорт, культура</option>
+            <option value="Школы и детские сады" data-i18n="o8">Школы и детские сады</option>
+            <option value="Другое" data-i18n="o9">Другое</option>
+          </select>
+        </label>
+        <label class="f"><span data-i18n="lPlace">Где именно: улица, двор, район</span>
+          <input name="place" required maxlength="150" autocomplete="off" data-i18n-ph="phPlace" placeholder="Например: ул. Ленина, двор дома 120">
+        </label>
+        <label class="f"><span data-i18n="lProblem">В чём проблема</span>
+          <textarea name="problem" required maxlength="1500" rows="3" data-i18n-ph="phProblem" placeholder="Что сейчас не так"></textarea>
+        </label>
+        <label class="f"><span data-i18n="lAction">Что нужно сделать</span>
+          <textarea name="action" required maxlength="1500" rows="3" data-i18n-ph="phAction" placeholder="Что предлагаете изменить, 2–3 предложения"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="lgYou">О вас <small>(не публикуется)</small></legend>
+        <div class="two">
+          <label class="f"><span data-i18n="lName">Имя</span>
+            <input name="name" required maxlength="60" autocomplete="given-name">
+          </label>
+          <label class="f"><span data-i18n="lSurname">Фамилия</span>
+            <input name="surname" required maxlength="60" autocomplete="family-name">
+          </label>
+        </div>
+        <label class="f"><span data-i18n="lPhone">Номер телефона</span>
+          <input name="phone" type="tel" inputmode="tel" required maxlength="30" autocomplete="tel" placeholder="+373 ..." pattern="[+0-9 ()\-]{8,}">
+        </label>
+        <label class="f"><span data-i18n="lAddress">Адрес проживания (улица, дом)</span>
+          <input name="address" required maxlength="150" autocomplete="street-address">
+        </label>
+      </fieldset>
+
+      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span data-i18n="consent">Согласен(на) на обработку моих персональных данных (имя, фамилия, телефон, адрес) только для регистрации и рассмотрения моего предложения в рамках «Народного бюджета». Данные не публикуются и не передаются третьим лицам. Я знаю, что заявка хранится в сервисе Google и приходит Ивану Пане в Telegram.</span>
+      </label>
+
+      <p class="form-err" id="form-err" role="alert" hidden></p>
+      <button type="submit" class="cta" id="send" data-track="budget-form-submit" data-i18n="send">Отправить заявку</button>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <p class="done-n" id="done-n"></p>
+      <h3 data-i18n="doneH">Заявка принята</h3>
+      <p data-i18n="doneP">Идеи прозвучат на публичных слушаниях 14 декабря. Спасибо!</p>
+      <button type="button" class="btn btn-light" id="again" data-i18n="again">Отправить ещё одну идею</button>
+    </div>
+
+    <p class="closed" id="form-closed" hidden data-i18n="closed">Приём идей закрыт 12 декабря в 18:00. Спасибо всем, кто написал! Все идеи прозвучат на слушаниях 14 декабря, список ниже.</p>
+
+    <div class="after">
+      <h3 data-i18n="afterH">Расскажите соседям</h3>
+      <p data-i18n="afterP">Перешлите ссылку в чат дома или района. Чем нас больше, тем сложнее нам отказать.</p>
+      <button type="button" class="btn" id="share" data-track="budget-share">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="23" cy="8" r="4" fill="#d89230"/><circle cx="23" cy="24" r="4" fill="#d89230"/><circle cx="9" cy="16" r="4" fill="#d89230"/><path d="M12.5 14l7-4M12.5 18l7 4" stroke="#d89230" stroke-width="2.2"/></svg>
+        <span class="txt" data-i18n="share">Поделиться</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </button>
+      <div class="share-row">
+        <a class="s-tg" id="s-tg" target="_blank" rel="noopener" data-track="budget-share-tg">Telegram</a>
+        <a class="s-fb" id="s-fb" target="_blank" rel="noopener" data-track="budget-share-fb">Facebook</a>
+        <a class="s-wa" id="s-wa" target="_blank" rel="noopener" data-track="budget-share-wa">WhatsApp</a>
+        <a class="s-vb" id="s-vb" data-track="budget-share-viber">Viber</a>
+      </div>
+      <p class="copied" id="copied" role="status" hidden data-i18n="copied">Ссылка скопирована</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h" data-i18n="howH">Как это работает</h2>
+    <ol class="steps">
+      <li><div><h3 data-i18n="s1h">Вы пишете идею</h3><p data-i18n="s1p">Что нужно сделать и где именно: улица, двор, район. До 12 декабря, 18:00.</p></div></li>
+      <li><div><h3 data-i18n="s2h">Я представлю её на слушаниях</h3><p data-i18n="s2p">14 декабря зачитаю сводку всех идей и передам письменное предложение. Без ваших имён и контактов.</p></div></li>
+      <li><div><h3 data-i18n="s3h">Решение принимает Совет</h3><p data-i18n="s3p">Внесу идеи поправками к проекту бюджета и буду их отстаивать. Как Совет проголосовал по каждой поправке, опубликую здесь.</p></div></li>
+    </ol>
+    <p class="honest" data-i18n="honest">Это инициатива муниципального советника, а не официальный бюджет участия примэрии. Я не обещаю, что всё будет профинансировано. Обещаю, что каждая идея прозвучит, а по каждой я отчитаюсь.</p>
+  </section>
+
+  <section aria-labelledby="ideas-h">
+    <h2 id="ideas-h" data-i18n="ideasH">Полученные идеи</h2>
+    <p class="count"><b id="count">0</b><span data-i18n="countL">идей принято</span></p>
+    <ul class="ideas" id="ideas"></ul>
+    <p class="ideas-empty" id="ideas-empty" data-i18n="ideasEmpty">Первые идеи появятся здесь в ближайшие дни. Публикуется только суть идеи и место, без имён, телефонов и адресов.</p>
+  </section>
+
+  <section aria-labelledby="data-h">
+    <h2 id="data-h" data-i18n="dataH">Ваши данные</h2>
+    <dl class="data">
+      <dt data-i18n="d1t">Что собирается</dt>
+      <dd data-i18n="d1d">Имя, фамилия, номер телефона, адрес проживания (улица, дом) и текст идеи.</dd>
+      <dt data-i18n="d2t">Зачем</dt>
+      <dd data-i18n="d2d">Только чтобы зарегистрировать и рассмотреть ваше предложение в рамках «Народного бюджета» и при необходимости уточнить детали по телефону.</dd>
+      <dt data-i18n="d3t">Что публикуется</dt>
+      <dd data-i18n="d3d">Только суть идеи и место (улица, двор, район). Так же она прозвучит на слушаниях.</dd>
+      <dt data-i18n="d4t">Что не публикуется</dt>
+      <dd data-i18n="d4d">Имя, фамилия, телефон и адрес. Они не публикуются, не называются на слушаниях и не передаются третьим лицам.</dd>
+      <dt data-i18n="d5t">Где хранятся</dt>
+      <dd data-i18n="d5d">Форма и таблица ответов размещены на сервисе Google. Доступ к ответам есть только у меня.</dd>
+      <dt data-i18n="d6t">Как отозвать согласие</dt>
+      <dd data-i18n="d6d">Позвоните или напишите на +373 79 16 89 17, и я удалю ваши данные.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="contact-h">
+    <h2 id="contact-h" data-i18n="contactH">Вопросы и связь</h2>
+    <a class="phone" href="tel:+37379168917" data-track="budget-call-number">+373 79 16 89 17</a>
+    <p class="lead" data-i18n="contactLead">На этом номере есть Viber, WhatsApp и Telegram. Идею можно прислать и туда.</p>
+    <div class="links">
+      <a class="btn btn-light" href="viber://chat?number=%2B37379168917" data-track="budget-viber">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7360F2"/><path fill="#fff" d="M16 7.5c-4.9 0-8.3 2.6-8.3 7.4 0 2.8 1.1 4.6 2.9 5.7v3.4l3-2.4c.8.2 1.6.2 2.4.2 4.9 0 8.3-2.6 8.3-7 0-4.7-3.4-7.3-8.3-7.3zm3.6 9.9c-.3.6-1.1 1.1-1.7 1-2.7-.6-5.1-3-5.7-5.6-.1-.6.4-1.4 1-1.7.3-.2.7-.1.9.2l.8 1.2c.2.3.1.7-.2.9l-.4.3c.4 1.1 1.3 2 2.4 2.4l.3-.4c.2-.3.6-.4.9-.2l1.2.8c.4.3.5.7.5 1.1z"/></svg>
+        <span class="txt">Viber<small>+373 79 16 89 17</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn btn-light" href="https://wa.me/37379168917" target="_blank" rel="noopener" data-track="budget-whatsapp">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M16 7.6a8.3 8.3 0 0 0-7.1 12.6L7.8 24.3l4.2-1.1A8.3 8.3 0 1 0 16 7.6zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-.9.1-1.5-.1-3.1-1-5-4-5.2-4.2-.2-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+        <span class="txt">WhatsApp<small>+373 79 16 89 17</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <div class="links social">
+      <a class="btn" href="https://t.me/IvanPanea" target="_blank" rel="noopener" data-track="budget-social-telegram">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#29A9EB"/><path fill="#fff" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
+        <span class="txt">Telegram<small>t.me/IvanPanea</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" href="https://www.tiktok.com/@ivanpanea" target="_blank" rel="noopener" data-track="budget-social-tiktok">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#000"/><path fill="#25F4EE" d="M13.4 14.2v-1.1a7 7 0 0 0-6.2 7 7 7 0 0 0 3 5.7 7 7 0 0 1 3.2-11.6z"/><path fill="#FE2C55" d="M19.6 7.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3v-2.7a4.6 4.6 0 0 1-4.7-5.2z"/><path fill="#fff" d="M18.6 6.5h-2.4v13.3a2.7 2.7 0 1 1-1.9-2.6v-2.7a5.3 5.3 0 1 0 4.6 5.3v-6.7a8 8 0 0 0 4.4 1.3V11.7a4.6 4.6 0 0 1-4.7-5.2z"/></svg>
+        <span class="txt">TikTok<small>@ivanpanea</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" href="https://www.facebook.com/ivan.pana.2025/" target="_blank" rel="noopener" data-track="budget-social-facebook">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1877F2"/><path fill="#fff" d="M17.6 26v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V8.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4h-2.8v3.2h2.8V26h3.4z"/></svg>
+        <span class="txt">Facebook<small>ivan.pana.2025</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="btn" href="https://www.instagram.com/panea_vanea/" target="_blank" rel="noopener" data-track="budget-social-instagram">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#ig)"/><rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="21.2" cy="10.8" r="1.3" fill="#fff"/></svg>
+        <span class="txt">Instagram<small>panea_vanea</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b data-i18n="sign">Инициатива муниципального советника Ивана Пани</b><br>
+    <span data-i18n="city">Комрат, 2026</span>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Быстрые действия">
+  <a class="go" href="#form" data-track="budget-cta-dock" data-i18n="ctaShort">Предложить идею</a>
+  <a class="call" href="tel:+37379168917" data-track="budget-call-dock" aria-label="Позвонить"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 3.5l1.7 3.6c.2.5.1 1-.3 1.4L7.3 9.7a10 10 0 0 0 5 5l1.2-1.3c.4-.4.9-.5 1.4-.3l3.6 1.7c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9A15 15 0 0 1 2.6 4.4c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.7z"/></svg></a>
+</nav>
+
+<script>
+/* ================= НАСТРОЙКИ (править здесь) =================
+   API_URL — адрес веб-приложения Google Apps Script (заканчивается на /exec), см. budget/backend/ИНСТРУКЦИЯ.md.
+   Заявки уходят туда: скрипт пишет их в Google Таблицу и Документ и шлёт уведомление в Telegram.
+   Оттуда же берутся счётчик заявок и список идей, отмеченных в таблице галочкой «На сайт». */
+var API_URL = 'https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec';
+var IDEAS = [];
+var IDEAS_TOTAL = null;
+/* Конец приёма идей: 12 декабря 2026, 18:00 по Кишинёву (UTC+2). */
+var DEADLINE = Date.parse('2026-12-12T18:00:00+02:00');
+/* ============================================================= */
+
+var T = {
+  ru: {
+    title: 'Народный бюджет Комрата 2027',
+    brand: 'Комрат · бюджет 2027',
+    h1a: 'Народный', h1b: 'бюджет 2027',
+    sub: 'Что нужно изменить на вашей улице, во дворе, в Комрате? Напишите. Все идеи я представлю на публичных слушаниях по бюджету города на 2027 год.',
+    f1b: 'Публичные слушания: 14 декабря 2026, 10:00',
+    f1s: 'ул. Третьякова, 36, здание примэрии, 1 этаж, зал заседаний',
+    f2b: 'Идеи принимаются до 12 декабря, 18:00',
+    cta: 'Предложить идею ›', ctaShort: 'Предложить идею',
+    formH: 'Ваша идея',
+    formLead: 'Все поля обязательны, заполнение займёт пару минут.',
+    lgIdea: 'Ваше предложение', lTopic: 'Тема', oPick: 'Выберите тему',
+    o1: 'Дороги и тротуары', o2: 'Освещение', o3: 'Дворы и детские площадки', o4: 'Вода и канализация', o5: 'Мусор и чистота',
+    o6: 'Транспорт и остановки', o7: 'Молодёжь, спорт, культура', o8: 'Школы и детские сады', o9: 'Другое',
+    lPlace: 'Где именно: улица, двор, район', phPlace: 'Например: ул. Ленина, двор дома 120',
+    lProblem: 'В чём проблема', phProblem: 'Что сейчас не так',
+    lAction: 'Что нужно сделать', phAction: 'Что предлагаете изменить, 2–3 предложения',
+    lgYou: 'О вас', lgYouS: '(не публикуется)',
+    lName: 'Имя', lSurname: 'Фамилия', lPhone: 'Номер телефона', lAddress: 'Адрес проживания (улица, дом)',
+    consent: 'Согласен(на) на обработку моих персональных данных (имя, фамилия, телефон, адрес) только для регистрации и рассмотрения моего предложения в рамках «Народного бюджета». Данные не публикуются и не передаются третьим лицам. Я знаю, что заявка хранится в сервисе Google и приходит Ивану Пане в Telegram.',
+    send: 'Отправить заявку', sending: 'Отправляем…',
+    errFields: 'Заполните все поля и поставьте галочку согласия.',
+    errNotReady: 'Форма ещё не подключена. Напишите идею на +373 79 16 89 17 (Viber, WhatsApp, Telegram).',
+    errSend: 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз или напишите на +373 79 16 89 17.',
+    doneH: 'Заявка принята', doneP: 'Идеи прозвучат на публичных слушаниях 14 декабря. Спасибо!', again: 'Отправить ещё одну идею',
+    closed: 'Приём идей закрыт 12 декабря в 18:00. Спасибо всем, кто написал! Все идеи прозвучат на слушаниях 14 декабря, список ниже.',
+    afterH: 'Расскажите соседям',
+    afterP: 'Перешлите ссылку в чат дома или района. Чем нас больше, тем сложнее нам отказать.',
+    share: 'Поделиться', copied: 'Ссылка скопирована',
+    shareText: 'Народный бюджет Комрата 2027: предложите, что изменить на вашей улице. Идеи до 12 декабря, слушания 14 декабря.',
+    howH: 'Как это работает',
+    s1h: 'Вы пишете идею', s1p: 'Что нужно сделать и где именно: улица, двор, район. До 12 декабря, 18:00.',
+    s2h: 'Я представлю её на слушаниях', s2p: '14 декабря зачитаю сводку всех идей и передам письменное предложение. Без ваших имён и контактов.',
+    s3h: 'Решение принимает Совет', s3p: 'Внесу идеи поправками к проекту бюджета и буду их отстаивать. Как Совет проголосовал по каждой поправке, опубликую здесь.',
+    honest: 'Это инициатива муниципального советника, а не официальный бюджет участия примэрии. Я не обещаю, что всё будет профинансировано. Обещаю, что каждая идея прозвучит, а по каждой я отчитаюсь.',
+    ideasH: 'Полученные идеи',
+    ideasEmpty: 'Первые идеи появятся здесь в ближайшие дни. Публикуется только суть идеи и место, без имён, телефонов и адресов.',
+    dataH: 'Ваши данные',
+    d1t: 'Что собирается', d1d: 'Имя, фамилия, номер телефона, адрес проживания (улица, дом) и текст идеи.',
+    d2t: 'Зачем', d2d: 'Только чтобы зарегистрировать и рассмотреть ваше предложение в рамках «Народного бюджета» и при необходимости уточнить детали по телефону.',
+    d3t: 'Что публикуется', d3d: 'Только суть идеи и место (улица, двор, район). Так же она прозвучит на слушаниях.',
+    d4t: 'Что не публикуется', d4d: 'Имя, фамилия, телефон и адрес. Они не публикуются, не называются на слушаниях и не передаются третьим лицам.',
+    d5t: 'Где хранятся', d5d: 'В Google Таблице на моём Google Диске; уведомление о заявке приходит мне в Telegram. Доступ есть только у меня. В документ для слушаний попадают только тема, место и суть идеи.',
+    d6t: 'Как отозвать согласие', d6d: 'Позвоните или напишите на +373 79 16 89 17, и я удалю ваши данные.',
+    contactH: 'Вопросы и связь',
+    contactLead: 'На этом номере есть Viber, WhatsApp и Telegram. Идею можно прислать и туда.',
+    sign: 'Инициатива муниципального советника Ивана Пани', city: 'Комрат, 2026',
+    frame: 'Форма заявки «Народный бюджет»'
+  },
+  ro: {
+    title: 'Bugetul popular Comrat 2027',
+    brand: 'Comrat · bugetul 2027',
+    h1a: 'Bugetul', h1b: 'popular 2027',
+    sub: 'Ce trebuie schimbat pe strada dumneavoastră, în curte, în Comrat? Scrieți-ne. Toate ideile le voi prezenta la audierile publice privind bugetul orașului pe anul 2027.',
+    f1b: 'Audieri publice: 14 decembrie 2026, ora 10:00',
+    f1s: 'str. Tretiakov, 36, sediul primăriei, etajul 1, sala de ședințe',
+    f2b: 'Ideile se primesc până la 12 decembrie, ora 18:00',
+    cta: 'Propune o idee ›', ctaShort: 'Propune o idee',
+    formH: 'Ideea dumneavoastră',
+    formLead: 'Toate câmpurile sunt obligatorii, completarea durează câteva minute.',
+    lgIdea: 'Propunerea dumneavoastră', lTopic: 'Tema', oPick: 'Alegeți tema',
+    o1: 'Drumuri și trotuare', o2: 'Iluminat', o3: 'Curți și locuri de joacă', o4: 'Apă și canalizare', o5: 'Gunoi și curățenie',
+    o6: 'Transport și stații', o7: 'Tineret, sport, cultură', o8: 'Școli și grădinițe', o9: 'Altele',
+    lPlace: 'Unde anume: strada, curtea, cartierul', phPlace: 'De exemplu: str. Lenin, curtea casei 120',
+    lProblem: 'Care este problema', phProblem: 'Ce nu este în regulă acum',
+    lAction: 'Ce trebuie făcut', phAction: 'Ce propuneți să se schimbe, 2–3 propoziții',
+    lgYou: 'Despre dumneavoastră', lgYouS: '(nu se publică)',
+    lName: 'Prenume', lSurname: 'Nume', lPhone: 'Număr de telefon', lAddress: 'Adresa de domiciliu (strada, casa)',
+    consent: 'Sunt de acord cu prelucrarea datelor mele cu caracter personal (prenume, nume, telefon, adresă) doar pentru înregistrarea și examinarea propunerii mele în cadrul „Bugetului popular”. Datele nu se publică și nu se transmit terților. Știu că propunerea se păstrează în serviciul Google și ajunge la Ivan Panea pe Telegram.',
+    send: 'Trimite propunerea', sending: 'Se trimite…',
+    errFields: 'Completați toate câmpurile și bifați acordul.',
+    errNotReady: 'Formularul nu este încă conectat. Trimiteți ideea la +373 79 16 89 17 (Viber, WhatsApp, Telegram).',
+    errSend: 'Nu s-a putut trimite. Verificați internetul și încercați din nou sau scrieți la +373 79 16 89 17.',
+    doneH: 'Propunerea a fost primită', doneP: 'Ideile vor fi prezentate la audierile publice din 14 decembrie. Mulțumim!', again: 'Trimite încă o idee',
+    closed: 'Primirea ideilor s-a încheiat pe 12 decembrie, ora 18:00. Mulțumim tuturor! Toate ideile vor fi prezentate la audierile din 14 decembrie, lista este mai jos.',
+    afterH: 'Spuneți vecinilor',
+    afterP: 'Trimiteți linkul în grupul blocului sau al cartierului. Cu cât suntem mai mulți, cu atât este mai greu să ni se refuze.',
+    share: 'Distribuie', copied: 'Linkul a fost copiat',
+    shareText: 'Bugetul popular Comrat 2027: propuneți ce trebuie schimbat pe strada dumneavoastră. Idei până la 12 decembrie, audieri pe 14 decembrie.',
+    howH: 'Cum funcționează',
+    s1h: 'Scrieți ideea', s1p: 'Ce trebuie făcut și unde anume: strada, curtea, cartierul. Până la 12 decembrie, ora 18:00.',
+    s2h: 'O prezint la audieri', s2p: 'Pe 14 decembrie voi prezenta sinteza tuturor ideilor și voi depune o propunere scrisă. Fără numele și datele dumneavoastră de contact.',
+    s3h: 'Decizia o ia Consiliul', s3p: 'Voi depune ideile ca amendamente la proiectul bugetului și le voi susține. Cum a votat Consiliul fiecare amendament voi publica aici.',
+    honest: 'Aceasta este inițiativa unui consilier municipal, nu un buget participativ oficial al primăriei. Nu promit că totul va fi finanțat. Promit că fiecare idee va fi prezentată și că voi da socoteală pentru fiecare.',
+    ideasH: 'Ideile primite',
+    ideasEmpty: 'Primele idei vor apărea aici în zilele următoare. Se publică doar esența ideii și locul, fără nume, telefoane și adrese.',
+    dataH: 'Datele dumneavoastră',
+    d1t: 'Ce se colectează', d1d: 'Prenumele, numele, numărul de telefon, adresa de domiciliu (strada, casa) și textul ideii.',
+    d2t: 'În ce scop', d2d: 'Doar pentru înregistrarea și examinarea propunerii dumneavoastră în cadrul „Bugetului popular” și, la nevoie, pentru a clarifica detaliile la telefon.',
+    d3t: 'Ce se publică', d3d: 'Doar esența ideii și locul (strada, curtea, cartierul). La fel va fi prezentată și la audieri.',
+    d4t: 'Ce nu se publică', d4d: 'Prenumele, numele, telefonul și adresa. Acestea nu se publică, nu se citesc la audieri și nu se transmit terților.',
+    d5t: 'Unde se păstrează', d5d: 'Într-un tabel Google pe Google Drive-ul meu; notificarea despre propunere îmi vine pe Telegram. Acces am doar eu. În documentul pentru audieri ajung doar tema, locul și esența ideii.',
+    d6t: 'Cum vă retrageți consimțământul', d6d: 'Sunați sau scrieți la +373 79 16 89 17 și voi șterge datele dumneavoastră.',
+    contactH: 'Întrebări și contact',
+    contactLead: 'Pe acest număr sunt Viber, WhatsApp și Telegram. Puteți trimite ideea și acolo.',
+    sign: 'Inițiativa consilierului municipal Ivan Panea', city: 'Comrat, 2026',
+    frame: 'Formularul „Bugetul popular”'
+  }
+};
+
+(function () {
+  var PAGE = 'https://ivanpanea.github.io/budget/';
+  var lang = 'ru';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ro' || q === 'ru') lang = q;
+    else if (localStorage.getItem('budget-lang') === 'ro') lang = 'ro';
+  } catch (e) {}
+
+  function plural(n, l) {
+    if (l === 'ro') return n === 1 ? 'zi' : (n === 0 || (n % 100 > 0 && n % 100 < 20)) ? 'zile' : 'de zile';
+    var a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней';
+  }
+  function today() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Chisinau' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+  }
+  var isClosed = Date.now() >= DEADLINE;
+
+  function leftText(l) {
+    if (isClosed) return l === 'ro' ? 'Primirea ideilor s-a încheiat' : 'Приём идей закрыт';
+    var p = today().split('-'), days = Math.round((Date.UTC(2026, 11, 12) - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 864e5);
+    if (days <= 0) return l === 'ro' ? 'Astăzi este ultima zi!' : 'Сегодня последний день!';
+    return l === 'ro' ? 'Mai sunt ' + days + ' ' + plural(days, l) : 'Осталось ' + days + ' ' + plural(days, l);
+  }
+
+  var API = /^https:\/\//.test(API_URL) ? API_URL : '';
+  var form = document.getElementById('idea-form'), sendBtn = document.getElementById('send');
+  var errBox = document.getElementById('form-err'), done = document.getElementById('done');
+  var t0 = Date.now(), sent = false;
+
+  function setupForm() {
+    form.hidden = isClosed || sent;
+    done.hidden = !sent;
+    document.getElementById('form-closed').hidden = !isClosed;
+  }
+  function showErr(key) { errBox.textContent = T[lang][key]; errBox.hidden = false; }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    errBox.hidden = true;
+    form.classList.add('was-checked');
+    if (!form.checkValidity()) {
+      showErr('errFields');
+      var bad = form.querySelector(':invalid');
+      if (bad) bad.focus();
+      return;
+    }
+    if (!API) { showErr('errNotReady'); return; }
+    var data = new URLSearchParams(new FormData(form));
+    data.set('lang', lang);
+    data.set('t', String(Date.now() - t0));
+    sendBtn.disabled = true;
+    sendBtn.textContent = T[lang].sending;
+    fetch(API, { method: 'POST', body: data, redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error(res && res.error || 'fail');
+        sent = true;
+        document.getElementById('done-n').textContent = res.n ? '№ ' + res.n : '✓';
+        form.reset(); form.classList.remove('was-checked');
+        setupForm();
+        done.focus();
+        loadStats();
+      })
+      .catch(function () { showErr('errSend'); })
+      .then(function () { sendBtn.disabled = false; sendBtn.textContent = T[lang].send; });
+  });
+  document.getElementById('again').addEventListener('click', function () {
+    sent = false; t0 = Date.now(); setupForm();
+    form.querySelector('select').focus();
+  });
+
+  /* Счётчик и опубликованные идеи (галочка «На сайт» в таблице). */
+  function loadStats() {
+    if (!API) return;
+    fetch(API + '?stats=1').then(function (r) { return r.json(); }).then(function (res) {
+      if (!res || !res.ok) return;
+      IDEAS = res.ideas || [];
+      IDEAS_TOTAL = res.count;
+      renderIdeas(); apply(lang);
+    }).catch(function () {});
+  }
+
+  function setupShare() {
+    var url = PAGE + (lang === 'ro' ? '?lang=ro' : ''), text = T[lang].shareText, e = encodeURIComponent;
+    document.getElementById('s-tg').href = 'https://t.me/share/url?url=' + e(url) + '&text=' + e(text);
+    document.getElementById('s-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + e(url);
+    document.getElementById('s-wa').href = 'https://wa.me/?text=' + e(text + ' ' + url);
+    document.getElementById('s-vb').href = 'viber://forward?text=' + e(text + ' ' + url);
+  }
+  document.getElementById('share').addEventListener('click', function () {
+    var url = PAGE + (lang === 'ro' ? '?lang=ro' : ''), text = T[lang].shareText;
+    if (navigator.share) { navigator.share({ title: T[lang].title, text: text, url: url }).catch(function () {}); return; }
+    var done = function () { var c = document.getElementById('copied'); c.hidden = false; setTimeout(function () { c.hidden = true; }, 3000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(done, function () { window.prompt('', url); });
+    else window.prompt('', url);
+  });
+
+  function renderIdeas() {
+    var list = document.getElementById('ideas');
+    list.innerHTML = '';
+    IDEAS.forEach(function (it) {
+      var li = document.createElement('li'), pl = document.createElement('span'), w = document.createElement('span');
+      pl.className = 'place'; pl.textContent = it.place || '';
+      w.className = 'what'; w.textContent = it.text || '';
+      li.appendChild(pl); li.appendChild(w); list.appendChild(li);
+    });
+    var n = IDEAS_TOTAL == null ? IDEAS.length : IDEAS_TOTAL;
+    document.getElementById('count').textContent = n;
+    document.querySelector('.count').hidden = n === 0;
+    document.getElementById('ideas-empty').hidden = IDEAS.length > 0;
+  }
+
+  function apply(l) {
+    lang = l;
+    var t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k] != null) el.textContent = t[k];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (t[k] != null) el.placeholder = t[k];
+    });
+    var lg = document.querySelector('[data-i18n="lgYou"]');
+    if (lg) lg.innerHTML = t.lgYou + ' <small>' + t.lgYouS + '</small>';
+    Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    var count = document.querySelector('[data-i18n="countL"]');
+    var n = IDEAS_TOTAL == null ? IDEAS.length : IDEAS_TOTAL;
+    count.textContent = l === 'ro' ? (n === 1 ? 'idee primită' : 'idei primite') : (plural(n, 'ru') === 'день' ? 'идея принята' : plural(n, 'ru') === 'дня' ? 'идеи принято' : 'идей принято');
+    document.getElementById('left').textContent = leftText(l);
+    setupForm(); setupShare();
+    try { localStorage.setItem('budget-lang', l); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+
+  /* Нижняя кнопка прячется, когда форма на экране. */
+  var dock = document.querySelector('.dock'), formSec = document.getElementById('form');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle('away', es[0].isIntersecting); }, { threshold: 0.15 }).observe(formSec);
+  }
+
+  renderIdeas();
+  apply(lang);
+  loadStats();
+})();
+</script>
+<script>
+/* Счётчик посещений GoatCounter, как на главной: только на ivanpanea.github.io. */
+(function () {
+  if (location.hostname !== 'ivanpanea.github.io') return;
+  try { if (localStorage.getItem('skipgc') === 't') return; } catch (e) {}
+  var URL = 'https://ivanpanea.goatcounter.com/count';
+  function hit(path, title, isEvent) {
+    new Image().src = URL + '?p=' + encodeURIComponent(path) +
+      '&t=' + encodeURIComponent(title || document.title) +
+      '&r=' + encodeURIComponent(isEvent ? '' : document.referrer) +
+      '&s=' + encodeURIComponent([screen.width, screen.height, window.devicePixelRatio || 1].join(',')) +
+      '&q=' + encodeURIComponent(location.search) +
+      (isEvent ? '&e=true' : '') + '&rnd=' + Math.random().toString(36).slice(2);
+  }
+  hit(location.pathname, document.title, false);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+    if (a) hit(a.getAttribute('data-track'), (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), true);
+  });
+})();
+</script>
+</body>
+</html>
