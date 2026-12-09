@@ -192,24 +192,27 @@
   var fmt = function (n) { return (n || 0).toLocaleString('ru-RU'); };
 
   function showLogin(bad) { $('login').hidden = false; $('app').hidden = true; $('key-err').hidden = !bad; }
-  $('key-go').addEventListener('click', function () { key = $('key-in').value.trim(); try { localStorage.setItem('panelKey', key); } catch (e) {} load(); });
+  $('key-go').addEventListener('click', function () { key = $('key-in').value.trim(); try { localStorage.setItem('panelKey', key); } catch (e) {} load(0); });
   $('key-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('key-go').click(); });
   Array.prototype.forEach.call(document.querySelectorAll('#range button'), function (b) {
     b.addEventListener('click', function () {
       days = +b.getAttribute('data-d');
       Array.prototype.forEach.call(document.querySelectorAll('#range button'), function (x) { x.classList.toggle('on', x === b); });
-      load();
+      load(0);
     });
   });
-  $('reload').addEventListener('click', load);
+  $('reload').addEventListener('click', function () { load(0); });
 
-  function load() {
+  function load(tries) {
+    tries = typeof tries === 'number' ? tries : 0;
     if (!key) { showLogin(false); return; }
     $('login').hidden = true; $('app').hidden = false; $('loading').hidden = false; $('content').hidden = true;
     fetch(API + '?panel=' + encodeURIComponent(key) + '&days=' + days).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok) { if (d && d.error === 'key') { try { localStorage.removeItem('panelKey'); } catch (e) {} key = ''; showLogin(true); return; } throw new Error(); }
       render(d);
-    }).catch(function () { $('loading').textContent = 'Не удалось загрузить. Возможно, скрипт Google ещё не обновлён (нужна функция setupPanel). Нажмите ↻ позже.'; });
+    }).catch(function () {
+      if (tries < 2) { $('loading').textContent = 'Сервер просыпается, пробую ещё раз…'; setTimeout(function () { load(tries + 1); }, 2500); return; }
+      $('loading').textContent = 'Не удалось загрузить. Возможно, скрипт Google ещё не обновлён (нужна функция setupPanel). Нажмите ↻ позже.'; });
   }
 
   /* ---- графики ---- */
