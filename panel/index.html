@@ -303,7 +303,7 @@
     $('clicks-more').onclick = function () { rows($('clicks'), clicks); $('clicks-more').hidden = true; };
     rows($('seen'), hits.filter(function (h) { return h.event && /^seen-/.test(h.path); }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; }), 20);
     var REF = { 'ig': 'Instagram', 'instagram.com': 'Instagram', 'l.instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook',
-      'lm.facebook.com': 'Facebook', 't.me': 'Telegram', 'web.telegram.org': 'Telegram', 'tiktok.com': 'TikTok', 'www.tiktok.com': 'TikTok', 'google.com': 'Google', 'Google': 'Google', '(напрямую)': 'Напрямую / из мессенджеров (Viber, WhatsApp)' };
+      'lm.facebook.com': 'Facebook', 'www.facebook.com': 'Facebook', 'viber': 'Viber', 'www.instagram.com': 'Instagram', 'www.google.com': 'Google', 't.me': 'Telegram', 'web.telegram.org': 'Telegram', 'tiktok.com': 'TikTok', 'www.tiktok.com': 'TikTok', 'google.com': 'Google', 'Google': 'Google', '(напрямую)': 'Напрямую / из мессенджеров (Viber, WhatsApp)' };
     var refMap = {};
     (Array.isArray(g.refs) ? g.refs : []).forEach(function (r) { var nm = REF[r.name] || r.name; refMap[nm] = (refMap[nm] || 0) + r.n; });
     rows($('refs'), Object.keys(refMap).map(function (k) { return { name: k, n: refMap[k] }; }).sort(function (a, b) { return b.n - a.n; }), 12);
