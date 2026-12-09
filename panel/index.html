@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Панель сайта · Иван Паня</title>
+<link rel="icon" type="image/png" sizes="512x512" href="../img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #012147; --gold: #d89230; --cream: #faf3e8; --ink: #1b2433; --muted: #5a6577; --line: #e6e1d6; --bg: #f6f4ef; --card: #fff; --bar: #012147; --bar2: #d89230; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.45 Montserrat, Arial, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 14px 40px; }
+  header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px; }
+  header h1 { margin: 0; flex: 1; font: 900 20px/1.2 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  header h1 small { display: block; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: .08em; }
+  .range { display: flex; gap: 6px; }
+  .range button, .tool { min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: 800 13px Montserrat, Arial, sans-serif; cursor: pointer; }
+  .range button.on { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .upd { width: 100%; font-size: 12px; color: #c9d3e3; }
+
+  .grid { display: grid; gap: 12px; margin-top: 14px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, 1fr); } .two { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+  .card h2 { margin: 0 0 2px; font: 900 14px/1.3 Montserrat, Arial, sans-serif; text-transform: uppercase; color: var(--navy); letter-spacing: .02em; }
+  .card .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .kpi b { display: block; font: 900 34px/1.05 Montserrat, Arial, sans-serif; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .kpi span { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 12px; color: var(--muted); }
+
+  /* дневной столбчатый график */
+  .cols { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 160px; padding-top: 8px; border-bottom: 1px solid var(--line); }
+  .cols .c { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+  .cols .c i { display: block; width: 100%; min-height: 1px; background: var(--bar); border-radius: 4px 4px 0 0; transition: opacity .15s; }
+  .cols .c.wk i { background: #34507a; }
+  .cols .c:hover i { opacity: .75; }
+  .cols.gold .c i { background: var(--bar2); }
+  .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .tip { position: fixed; z-index: 10; pointer-events: none; padding: 6px 9px; border-radius: 8px; background: var(--navy); color: #fff; font: 700 12px/1.3 Montserrat, Arial, sans-serif; white-space: nowrap; }
+
+  /* горизонтальные полосы */
+  .rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .rows .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 700; }
+  .rows .nm small { font-weight: 600; color: var(--muted); }
+  .rows .v { font: 800 13.5px Montserrat, Arial, sans-serif; font-variant-numeric: tabular-nums; color: var(--navy); }
+  .rows .b { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #eef0f4; overflow: hidden; }
+  .rows .b i { display: block; height: 100%; background: var(--bar); border-radius: 4px; }
+  .rows.gold .b i { background: var(--bar2); }
+  .more { margin-top: 10px; background: none; border: 0; color: var(--navy); font: 800 13px Montserrat, Arial, sans-serif; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+  .empty { padding: 12px; background: var(--cream); border-radius: 10px; font-size: 13.5px; color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  td .tag { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 800; background: var(--cream); color: var(--navy); white-space: nowrap; }
+  td .tag.p { background: #e3eaf5; }
+  .tbl { overflow-x: auto; }
+
+  .login { max-width: 420px; margin: 60px auto; padding: 24px; background: #fff; border-radius: 16px; border: 1px solid var(--line); text-align: center; }
+  .login input { width: 100%; min-height: 48px; margin: 12px 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font: 600 15px Montserrat, Arial, sans-serif; }
+  .login button { width: 100%; min-height: 48px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: 900 15px Montserrat, Arial, sans-serif; cursor: pointer; }
+  .err { color: #a3281b; font-weight: 700; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .note { margin-top: 14px; padding: 12px 14px; background: var(--cream); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; font-size: 13.5px; }
+  .loading { padding: 40px; text-align: center; color: var(--muted); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><small>Только для вас</small>Панель сайта</h1>
+    <div class="range" id="range" role="group" aria-label="Период">
+      <button type="button" data-d="1">Сутки</button>
+      <button type="button" data-d="7">7 дней</button>
+      <button type="button" data-d="30" class="on">30 дней</button>
+      <button type="button" data-d="90">90 дней</button>
+    </div>
+    <button type="button" class="tool" id="reload" title="Обновить">↻</button>
+    <span class="upd" id="upd"></span>
+  </div>
+</header>
+
+<div class="login" id="login" hidden>
+  <h2>Вход в панель</h2>
+  <p class="hint">Откройте личную ссылку, которую прислал бот, или вставьте ключ.</p>
+  <input id="key-in" type="password" placeholder="Ключ панели" autocomplete="off">
+  <button type="button" id="key-go">Войти</button>
+  <p class="err" id="key-err" hidden>Ключ не подошёл.</p>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <div class="loading" id="loading">Загружаю…</div>
+  <div id="content" hidden>
+
+    <div class="grid kpis">
+      <div class="card kpi"><b id="k-visits">—</b><span>посетителей</span><em id="k-visits-s"></em></div>
+      <div class="card kpi"><b id="k-forms">—</b><span>заявок и обращений</span><em id="k-forms-s"></em></div>
+      <div class="card kpi"><b id="k-subs">—</b><span>подписчиков бота</span><em id="k-subs-s"></em></div>
+      <div class="card kpi"><b id="k-conv">—</b><span>доля заходов с заявкой</span><em>заявки ÷ посетители</em></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>Посетители по дням</h2><p class="sub">Наведите на столбец — число за день. Светлее — выходные.</p><div id="ch-visits"></div></div>
+      <div class="card"><h2>Заявки и обращения по дням</h2><p class="sub">Народный бюджет + «Сообщите о проблеме»</p><div id="ch-forms"></div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>Какие страницы смотрят</h2><p class="sub">Посетители за период</p><ul class="rows" id="pages"></ul></div>
+      <div class="card"><h2>Откуда приходят</h2><p class="sub">Сайты и приложения, с которых перешли</p><ul class="rows gold" id="refs"></ul></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>На что нажимают</h2><p class="sub">Кнопки, ссылки, видео — сколько человек нажали</p><ul class="rows" id="clicks"></ul><button class="more" id="clicks-more" hidden>Показать все</button></div>
+      <div class="card"><h2>До каких разделов долистывают</h2><p class="sub">Сколько человек увидели раздел на экране. Чем ниже — тем меньше интереса или терпения.</p><ul class="rows gold" id="seen"></ul></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>Темы заявок</h2><p class="sub">За всё время</p><ul class="rows" id="topics"></ul><p class="sub" id="forms-extra" style="margin-top:10px"></p></div>
+      <div class="card"><h2>Устройства и города</h2><p class="sub">Системы и местоположение посетителей</p><ul class="rows" id="systems"></ul><div style="height:12px"></div><ul class="rows gold" id="locations"></ul></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h2>Последние заявки</h2><p class="sub">Без имён и телефонов — они только в таблице</p><div class="tbl"><table><thead><tr><th>Когда</th><th>№</th><th>Откуда</th><th>Тема · место</th><th>Суть</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+    </div>
+
+    <p class="note" id="gc-note" hidden></p>
+    <p class="hint" style="margin-top:14px">Данные обновляются раз в 5 минут. Свои заходы не считать: откройте на этом телефоне https://ivanpanea.github.io/#toggle-goatcounter</p>
+  </div>
+</main>
+
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec';
+
+  /* Понятные названия для кнопок (data-track) и страниц. Неизвестные показываются как есть. */
+  var LABEL = {
+    '/': 'Главная', '/budget/': 'Народный бюджет', '/budget/kak-ustroen/': 'Бюджет простыми словами', '/test/': 'Тестовая страница',
+    'budget-banner': 'Главная: баннер «Народный бюджет»', 'tile-problem': 'Главная: плитка «Сообщить о проблеме»',
+    'tile-budget': 'Главная: плитка «Народный бюджет»', 'tile-explain': 'Главная: плитка «Бюджет простыми словами»', 'tile-follow': 'Главная: плитка «Получать новости»',
+    'nav-problem': 'Меню: Обращение', 'nav-budget': 'Меню: Народный бюджет', 'nav-map': 'Меню: Карта', 'nav-program': 'Меню: Работа в совете',
+    'nav-follow': 'Меню: Новости', 'nav-contact': 'Меню: Контакты', 'nav-archive': 'Меню: Архив выборов',
+    'form-submit': 'Главная: отправка обращения', 'problem-map-open': 'Главная: открыли карту в обращении', 'problem-map-geo': 'Главная: «Я сейчас здесь»',
+    'subscribe-bot': 'Главная: подписка на бота', 'budget-subscribe': 'Бюджет: подписка на бота',
+    'call-number': 'Главная: номер телефона', 'call-button': 'Главная: «Позвонить»', 'call-dock': 'Главная: «Позвонить» внизу',
+    'viber-button': 'Главная: Viber', 'viber-dock': 'Главная: Viber внизу', 'whatsapp-button': 'Главная: WhatsApp', 'whatsapp-dock': 'Главная: WhatsApp внизу',
+    'telegram-button': 'Главная: Telegram', 'telegram-dock': 'Главная: Telegram внизу',
+    'social-facebook': 'Главная: Facebook', 'social-tiktok': 'Главная: TikTok', 'social-instagram': 'Главная: Instagram', 'social-telegram': 'Главная: Telegram-канал',
+    'program-done': 'Главная: открыли «Что уже сделано»',
+    'budget-cta-top': 'Бюджет: «Предложить идею» вверху', 'budget-cta-dock': 'Бюджет: «Предложить идею» внизу', 'budget-form-submit': 'Бюджет: отправка заявки',
+    'budget-map-open': 'Бюджет: открыли карту', 'budget-map-geo': 'Бюджет: «Я сейчас здесь»', 'budget-explain': 'Бюджет: «Бюджет простыми словами»',
+    'budget-share': 'Бюджет: «Поделиться»', 'budget-share-tg': 'Бюджет: поделиться в Telegram', 'budget-share-fb': 'Бюджет: поделиться в Facebook',
+    'budget-share-wa': 'Бюджет: поделиться в WhatsApp', 'budget-share-viber': 'Бюджет: поделиться в Viber',
+    'budget-call-number': 'Бюджет: номер телефона', 'budget-call-dock': 'Бюджет: «Позвонить» внизу', 'budget-viber': 'Бюджет: Viber', 'budget-whatsapp': 'Бюджет: WhatsApp',
+    'budget-social-telegram': 'Бюджет: Telegram-канал', 'budget-social-tiktok': 'Бюджет: TikTok', 'budget-social-facebook': 'Бюджет: Facebook', 'budget-social-instagram': 'Бюджет: Instagram',
+    'explain-back': 'Объяснение: назад к бюджету', 'explain-idea': 'Объяснение: «Предложить идею»',
+    'maps-announce': 'Главная: «Как добраться» на встречу'
+  };
+  var SEEN = {
+    'seen-actions': 'Главная: «Чем могу помочь»', 'seen-problem': 'Главная: форма обращения', 'seen-kmap-h': 'Главная: карта жителей',
+    'seen-program': 'Главная: работа в совете', 'seen-video': 'Главная: «Следите за моей работой»', 'seen-contact': 'Главная: контакты',
+    'seen-archive': 'Главная: архив выборов', 'seen-budget-form-h': 'Бюджет: форма', 'seen-budget-how-h': 'Бюджет: как это работает',
+    'seen-budget-ideas-h': 'Бюджет: полученные идеи', 'seen-budget-data-h': 'Бюджет: ваши данные', 'seen-budget-contact-h': 'Бюджет: вопросы и связь'
+  };
+  function label(p, title) {
+    if (LABEL[p]) return LABEL[p];
+    if (SEEN[p]) return SEEN[p];
+    if (/^seen-/.test(p)) return (title || p).replace(/^Раздел: /, 'Раздел: ');
+    return title && !/^\//.test(p) ? title + ' (' + p + ')' : p;
+  }
+
+  /* ключ: из ссылки #k=… → в память браузера, из адреса убираем */
+  var key = '';
+  try {
+    var m = location.hash.match(/k=([A-Za-z0-9]+)/);
+    if (m) { localStorage.setItem('panelKey', m[1]); history.replaceState(null, '', location.pathname); }
+    key = localStorage.getItem('panelKey') || '';
+    localStorage.setItem('skipgc', 't'); // свои заходы на сайт с этого браузера не считаем
+  } catch (e) {}
+
+  var days = 30, $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return (n || 0).toLocaleString('ru-RU'); };
+
+  function showLogin(bad) { $('login').hidden = false; $('app').hidden = true; $('key-err').hidden = !bad; }
+  $('key-go').addEventListener('click', function () { key = $('key-in').value.trim(); try { localStorage.setItem('panelKey', key); } catch (e) {} load(); });
+  $('key-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('key-go').click(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#range button'), function (b) {
+    b.addEventListener('click', function () {
+      days = +b.getAttribute('data-d');
+      Array.prototype.forEach.call(document.querySelectorAll('#range button'), function (x) { x.classList.toggle('on', x === b); });
+      load();
+    });
+  });
+  $('reload').addEventListener('click', load);
+
+  function load() {
+    if (!key) { showLogin(false); return; }
+    $('login').hidden = true; $('app').hidden = false; $('loading').hidden = false; $('content').hidden = true;
+    fetch(API + '?panel=' + encodeURIComponent(key) + '&days=' + days).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) { if (d && d.error === 'key') { try { localStorage.removeItem('panelKey'); } catch (e) {} key = ''; showLogin(true); return; } throw new Error(); }
+      render(d);
+    }).catch(function () { $('loading').textContent = 'Не удалось загрузить. Возможно, скрипт Google ещё не обновлён (нужна функция setupPanel). Нажмите ↻ позже.'; });
+  }
+
+  /* ---- графики ---- */
+  var tip = $('tip');
+  function cols(el, series, gold, unit) {
+    el.innerHTML = '';
+    if (!series.length) { el.innerHTML = '<p class="empty">Нет данных за период.</p>'; return; }
+    var max = Math.max.apply(null, series.map(function (s) { return s.n; })) || 1;
+    var box = document.createElement('div'); box.className = 'cols' + (gold ? ' gold' : '');
+    series.forEach(function (s) {
+      var c = document.createElement('div'), i = document.createElement('i'), dow = new Date(s.day + 'T12:00:00').getDay();
+      c.className = 'c' + (dow === 0 || dow === 6 ? ' wk' : '');
+      i.style.height = (s.n / max * 100) + '%';
+      c.appendChild(i);
+      var text = new Date(s.day + 'T12:00:00').toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }) + ': ' + fmt(s.n) + ' ' + unit;
+      c.setAttribute('aria-label', text); c.tabIndex = 0;
+      c.addEventListener('mouseenter', function () { tip.textContent = text; tip.hidden = false; });
+      c.addEventListener('mousemove', function (e) { tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
+      c.addEventListener('mouseleave', function () { tip.hidden = true; });
+      c.addEventListener('focus', function () { var r = c.getBoundingClientRect(); tip.textContent = text; tip.hidden = false; tip.style.left = Math.min(r.left, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (r.top - 34) + 'px'; });
+      c.addEventListener('blur', function () { tip.hidden = true; });
+      box.appendChild(c);
+    });
+    el.appendChild(box);
+    var ax = document.createElement('div'); ax.className = 'axis';
+    var d0 = new Date(series[0].day + 'T12:00:00'), d1 = new Date(series[series.length - 1].day + 'T12:00:00');
+    ax.innerHTML = '<span></span><span></span>';
+    ax.children[0].textContent = d0.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    ax.children[1].textContent = d1.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ' · макс. ' + fmt(max);
+    el.appendChild(ax);
+  }
+  function rows(el, list, limit) {
+    el.innerHTML = '';
+    if (!list.length) { el.innerHTML = '<li class="empty">Пока пусто.</li>'; return; }
+    var max = list[0].n || 1;
+    list.slice(0, limit || list.length).forEach(function (r) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="nm"></span><span class="v"></span><span class="b"><i></i></span>';
+      li.querySelector('.nm').textContent = r.name; li.querySelector('.nm').title = r.name;
+      li.querySelector('.v').textContent = fmt(r.n);
+      li.querySelector('i').style.width = Math.max(2, r.n / max * 100) + '%';
+      el.appendChild(li);
+    });
+  }
+  function fillDays(map) {
+    var out = [], now = new Date();
+    for (var i = days - 1; i >= 0; i--) {
+      var d = new Date(now.getTime() - i * 864e5);
+      var k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      out.push({ day: k, n: map[k] || 0 });
+    }
+    return out;
+  }
+
+  function render(d) {
+    $('loading').hidden = true; $('content').hidden = false;
+    $('upd').textContent = 'Обновлено ' + new Date(d.updated).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    var g = d.gc || {}, f = d.forms || {}, s = d.subs;
+
+    var visits = g.total && g.total.total != null ? g.total.total - (g.total.events || 0) : null;
+    $('k-visits').textContent = visits == null ? '—' : fmt(visits);
+    $('k-visits-s').textContent = visits == null ? 'нужен ключ GoatCounter' : 'за ' + days + ' дн.';
+    $('k-forms').textContent = fmt(f.inRange);
+    $('k-forms-s').textContent = 'за период · всего ' + fmt(f.total) + ' (бюджет ' + fmt(f.budget) + ', обращения ' + fmt(f.problem) + ')';
+    $('k-subs').textContent = s ? fmt(s.active) : '—';
+    $('k-subs-s').textContent = s ? (d.bot ? '@' + d.bot : '') + (s.total > s.active ? ' · отписались ' + (s.total - s.active) : '') : 'бот ещё не включён';
+    $('k-conv').textContent = visits ? (f.inRange / visits * 100).toFixed(1).replace('.', ',') + '%' : '—';
+
+    if (g.total && g.total.days) {
+      /* по дням считаем только просмотры страниц (без нажатий), суммой по страницам */
+      var pages = (Array.isArray(g.hits) ? g.hits : []).filter(function (h) { return !h.event && h.days && h.days.length === g.total.days.length; });
+      var series = g.total.days.map(function (x, i) {
+        return { day: x.day, n: pages.length ? pages.reduce(function (a, h) { return a + (h.days[i] || 0); }, 0) : x.n };
+      });
+      cols($('ch-visits'), series.slice(-days), false, 'посет.');
+    }
+    else $('ch-visits').innerHTML = '<p class="empty">Нет данных о посещениях.</p>';
+    cols($('ch-forms'), fillDays(f.byDay || {}), true, 'заявок');
+
+    var hits = Array.isArray(g.hits) ? g.hits : [];
+    rows($('pages'), hits.filter(function (h) { return !h.event; }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; }), 12);
+    var clicks = hits.filter(function (h) { return h.event && !/^seen-/.test(h.path); }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; });
+    rows($('clicks'), clicks, 12);
+    $('clicks-more').hidden = clicks.length <= 12;
+    $('clicks-more').onclick = function () { rows($('clicks'), clicks); $('clicks-more').hidden = true; };
+    rows($('seen'), hits.filter(function (h) { return h.event && /^seen-/.test(h.path); }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; }), 20);
+    rows($('refs'), (Array.isArray(g.refs) ? g.refs : []).map(function (r) { return { name: r.name, n: r.n }; }), 12);
+    rows($('systems'), Array.isArray(g.systems) ? g.systems : [], 6);
+    rows($('locations'), Array.isArray(g.locations) ? g.locations : [], 8);
+
+    var tp = Object.keys(f.byTopic || {}).map(function (k) { return { name: k || '(без темы)', n: f.byTopic[k] }; }).sort(function (a, b) { return b.n - a.n; });
+    rows($('topics'), tp);
+    $('forms-extra').textContent = 'С точкой на карте: ' + fmt(f.geo) + ' · опубликовано на сайте: ' + fmt(f.published);
+
+    var tb = $('recent'); tb.innerHTML = '';
+    (f.recent || []).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td></td><td><span class="tag"></span></td><td></td><td></td>';
+      tr.children[0].textContent = r.date; tr.children[1].textContent = r.n;
+      var tag = tr.querySelector('.tag'); tag.textContent = r.src; if (r.src === 'обращение') tag.classList.add('p');
+      tr.children[3].textContent = r.topic + ' · ' + r.place + (r.geo ? ' 📍' : '') + (r.pub ? ' ✅' : '');
+      tr.children[4].textContent = r.problem;
+      tb.appendChild(tr);
+    });
+    if (!tb.children.length) tb.innerHTML = '<tr><td colspan="5">Пока нет заявок.</td></tr>';
+
+    var note = $('gc-note');
+    if (g.error === 'no_token') { note.hidden = false; note.textContent = 'Статистика посещений появится, когда в скрипт Google будет добавлен ключ GoatCounter (свойство GC_TOKEN).'; }
+    else if (g.total && g.total.error) { note.hidden = false; note.textContent = 'GoatCounter ответил ошибкой ' + g.total.error + '. Проверьте ключ GC_TOKEN (нужно право чтения статистики).'; }
+    else note.hidden = true;
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

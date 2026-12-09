@@ -20,7 +20,7 @@ var TZ = 'Europe/Chisinau';
 var HEAD = ['Дата', '№', 'Имя', 'Фамилия', 'Телефон', 'Адрес проживания', 'Тема',
             'Где (место)', 'Проблема', 'Что сделать', 'Язык', 'На сайт'];
 var COL_PUBLISH = HEAD.length; // галочка «На сайт» (12-я колонка)
-var HEAD_GEO = ['Широта', 'Долгота']; // 13-я и 14-я колонки: точка на карте, если житель её поставил
+var HEAD_EXTRA = ['Широта', 'Долгота', 'Откуда']; // 13–15-я колонки: точка на карте и источник (бюджет / обращение)
 var GEO_BOX = { latMin: 46.24, latMax: 46.36, lngMin: 28.56, lngMax: 28.76 }; // Комрат с запасом
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
@@ -113,9 +113,9 @@ function rebuildDoc() {
     'заявки с именами и телефонами хранятся отдельно.');
   var last = sh.getLastRow();
   if (last > 1) {
-    sh.getRange(2, 1, last - 1, HEAD.length).getValues().forEach(function (r) {
+    sh.getRange(2, 1, last - 1, HEAD.length + HEAD_EXTRA.length).getValues().forEach(function (r) {
       if (/^ТЕСТ/.test(String(r[7]))) return;
-      addIdea_(b, r[1], unsafe_(r[7]), unsafe_(r[6]), unsafe_(r[8]), unsafe_(r[9]));
+      addIdea_(b, r[1], unsafe_(r[7]), unsafe_(r[6]), unsafe_(r[8]), unsafe_(r[9]), r[14]);
     });
   }
   doc.saveAndClose();
@@ -123,8 +123,9 @@ function rebuildDoc() {
   Logger.log('Новый документ: https://docs.google.com/document/d/' + doc.getId());
 }
 
-function addIdea_(b, n, place, topic, problem, action) {
-  b.appendParagraph('№ ' + n + '. ' + place + ' · ' + topic).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+function addIdea_(b, n, place, topic, problem, action, src) {
+  b.appendParagraph('№ ' + n + '. ' + place + ' · ' + topic + (src === 'обращение' ? ' (обращение с главной страницы)' : ''))
+    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
   b.appendParagraph('Проблема: ' + problem);
   b.appendParagraph('Предложение: ' + action);
 }
@@ -143,6 +144,7 @@ function doPost(e) {
   var lat = Number(p.lat), lng = Number(p.lng);
   var geo = isFinite(lat) && isFinite(lng) && lat >= GEO_BOX.latMin && lat <= GEO_BOX.latMax &&
             lng >= GEO_BOX.lngMin && lng <= GEO_BOX.lngMax && p.lat !== '' && p.lng !== '';
+  var src = p.source === 'problem' ? 'обращение' : 'бюджет';
   if (!geo) { lat = ''; lng = ''; } else { lat = Math.round(lat * 1e6) / 1e6; lng = Math.round(lng * 1e6) / 1e6; }
   if (!f.name || !f.surname || f.phone.replace(/\D/g, '').length < 8 || !f.address || !f.topic ||
       !f.place || !f.problem || !f.action || p.consent !== 'yes') {
@@ -156,10 +158,10 @@ function doPost(e) {
     var sh = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheets()[0];
     n = sh.getLastRow(); // строка 1 — заголовок, поэтому первая заявка получает №1
     sh.appendRow([now, n, safe_(f.name), safe_(f.surname), safe_(f.phone), safe_(f.address), safe_(f.topic),
-                  safe_(f.place), safe_(f.problem), safe_(f.action), f.lang, false, lat, lng]);
+                  safe_(f.place), safe_(f.problem), safe_(f.action), f.lang, false, lat, lng, src]);
     sh.getRange(sh.getLastRow(), COL_PUBLISH).insertCheckboxes();
-    if (!sh.getRange(1, COL_PUBLISH + 1).getValue()) {
-      sh.getRange(1, COL_PUBLISH + 1, 1, 2).setValues([HEAD_GEO]).setFontWeight('bold').setBackground('#012147').setFontColor('#ffffff');
+    if (sh.getRange(1, COL_PUBLISH + HEAD_EXTRA.length).getValue() !== HEAD_EXTRA[HEAD_EXTRA.length - 1]) {
+      sh.getRange(1, COL_PUBLISH + 1, 1, HEAD_EXTRA.length).setValues([HEAD_EXTRA]).setFontWeight('bold').setBackground('#012147').setFontColor('#ffffff');
     }
 
   } finally {
@@ -169,7 +171,7 @@ function doPost(e) {
   var docWarn = '';
   try {
     var doc = DocumentApp.openById(prop_('DOC_ID'));
-    addIdea_(doc.getBody(), n, f.place, f.topic, f.problem, f.action);
+    addIdea_(doc.getBody(), n, f.place, f.topic, f.problem, f.action, src);
     doc.saveAndClose();
   } catch (err) {
     console.error('Документ: ' + err); // заявка уже в Таблице; документ можно пересобрать функцией rebuildDoc
@@ -178,7 +180,7 @@ function doPost(e) {
 
   try {
     sendTelegram_(
-      '🆕 <b>Заявка № ' + n + '</b> · Народный бюджет\n' +
+      (src === 'обращение' ? '📨 <b>Обращение № ' + n + '</b> · с главной страницы\n' : '🆕 <b>Заявка № ' + n + '</b> · Народный бюджет\n') +
       '🕒 ' + Utilities.formatDate(now, TZ, 'dd.MM.yyyy HH:mm') + (f.lang === 'ro' ? ' · RO' : '') + '\n\n' +
       '👤 ' + esc_(f.name + ' ' + f.surname) + '\n' +
       '📞 ' + esc_(f.phone) + '\n' +
@@ -195,14 +197,16 @@ function doPost(e) {
 }
 
 /** Для сайта: число заявок и идеи, отмеченные галочкой «На сайт» (без личных данных). */
-function doGet() {
+function doGet(e) {
+  var q = (e && e.parameter) || {};
+  if (q.panel) return json_(panel_(q.panel, Number(q.days) || 30));
   var sh = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheets()[0];
   var last = sh.getLastRow();
   var ideas = [];
   if (last > 1) {
-    sh.getRange(2, 1, last - 1, HEAD.length + HEAD_GEO.length).getValues().forEach(function (r) {
+    sh.getRange(2, 1, last - 1, HEAD.length + HEAD_EXTRA.length).getValues().forEach(function (r) {
       if (r[COL_PUBLISH - 1] !== true) return;
-      var it = { place: unsafe_(r[7]), text: unsafe_(r[9]) };
+      var it = { place: unsafe_(r[7]), text: unsafe_(r[9]), src: r[14] || 'бюджет' };
       if (typeof r[12] === 'number' && typeof r[13] === 'number') { it.lat = r[12]; it.lng = r[13]; }
       ideas.push(it);
     });
@@ -230,6 +234,96 @@ function sendTelegram_(text) {
     payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: 'HTML', disable_web_page_preview: true })
   });
   if (res.getResponseCode() !== 200) throw new Error(res.getContentText());
+}
+
+/* ================= Панель разработчика (ivanpanea.github.io/panel/) ================= */
+
+/** 5. Запустить один раз: создаёт секретный ключ панели и присылает вам в Telegram личную ссылку.
+ *  Для статистики посещений добавьте свойство скрипта GC_TOKEN — ключ API GoatCounter
+ *  (ivanpanea.goatcounter.com → ваше имя вверху → API → новый ключ с правом чтения статистики). */
+function setupPanel() {
+  var key = prop_('ADMIN_KEY');
+  if (!key) { key = Utilities.getUuid().replace(/-/g, ''); setProp_('ADMIN_KEY', key); }
+  var link = 'https://ivanpanea.github.io/panel/#k=' + key;
+  try { sendTelegram_('🔐 Ваша панель сайта (никому не пересылайте):\n' + link); } catch (e) {}
+  Logger.log('Панель: ' + link + (prop_('GC_TOKEN') ? '' : '\nСтатистики посещений не будет, пока нет свойства GC_TOKEN.'));
+}
+
+function panel_(key, days) {
+  var real = prop_('ADMIN_KEY');
+  if (!real || String(key) !== real) { Utilities.sleep(800); return { ok: false, error: 'key' }; }
+  days = Math.min(Math.max(days, 1), 365);
+  var cacheKey = 'panel' + days, cache = CacheService.getScriptCache(), hit = cache.get(cacheKey);
+  if (hit) return JSON.parse(hit);
+
+  var since = new Date(Date.now() - days * 864e5), out = { ok: true, days: days, updated: new Date().toISOString() };
+
+  /* заявки и обращения — без имён, телефонов и адресов */
+  var sh = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheets()[0], last = sh.getLastRow();
+  var rows = last > 1 ? sh.getRange(2, 1, last - 1, HEAD.length + HEAD_EXTRA.length).getValues() : [];
+  rows = rows.filter(function (r) { return !/^ТЕСТ/.test(String(r[7])); });
+  var f = { total: rows.length, budget: 0, problem: 0, geo: 0, published: 0, inRange: 0, byDay: {}, byTopic: {}, recent: [] };
+  rows.forEach(function (r) {
+    var src = r[14] || 'бюджет';
+    if (src === 'обращение') f.problem++; else f.budget++;
+    if (typeof r[12] === 'number') f.geo++;
+    if (r[COL_PUBLISH - 1] === true) f.published++;
+    f.byTopic[r[6]] = (f.byTopic[r[6]] || 0) + 1;
+    var d = r[0] instanceof Date ? r[0] : new Date(r[0]);
+    if (d >= since) { f.inRange++; var k = Utilities.formatDate(d, TZ, 'yyyy-MM-dd'); f.byDay[k] = (f.byDay[k] || 0) + 1; }
+  });
+  f.recent = rows.slice(-15).reverse().map(function (r) {
+    return { date: Utilities.formatDate(r[0] instanceof Date ? r[0] : new Date(r[0]), TZ, 'dd.MM HH:mm'), n: r[1], src: r[14] || 'бюджет',
+             topic: unsafe_(r[6]), place: unsafe_(r[7]), problem: unsafe_(r[8]).slice(0, 220), geo: typeof r[12] === 'number', pub: r[COL_PUBLISH - 1] === true };
+  });
+  out.forms = f;
+
+  /* подписчики бота */
+  try {
+    var ss = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheetByName('Подписчики');
+    var sv = ss && ss.getLastRow() > 1 ? ss.getRange(2, 1, ss.getLastRow() - 1, 6).getValues() : [];
+    var sb = { active: 0, total: sv.length, byDay: {}, bySource: {} };
+    sv.forEach(function (r) {
+      if (r[5] === true) sb.active++;
+      var src = r[4] || 'без метки'; sb.bySource[src] = (sb.bySource[src] || 0) + 1;
+      var d = r[0] instanceof Date ? r[0] : new Date(r[0]);
+      if (d >= since) { var k = Utilities.formatDate(d, TZ, 'yyyy-MM-dd'); sb.byDay[k] = (sb.byDay[k] || 0) + 1; }
+    });
+    out.subs = sb;
+    out.bot = prop_('BOT_NAME');
+  } catch (e) { out.subs = null; }
+
+  /* посещения из GoatCounter */
+  out.gc = gcStats_(since);
+
+  cache.put(cacheKey, JSON.stringify(out), 300); // 5 минут
+  return out;
+}
+
+function gcStats_(since) {
+  var token = prop_('GC_TOKEN');
+  if (!token) return { error: 'no_token' };
+  var fmt = function (d) { return Utilities.formatDate(d, 'UTC', "yyyy-MM-dd'T'HH':00:00Z'"); };
+  var qs = '?start=' + encodeURIComponent(fmt(since)) + '&end=' + encodeURIComponent(fmt(new Date(Date.now() + 36e5)));
+  var base = 'https://ivanpanea.goatcounter.com/api/v0/stats/';
+  var urls = { total: base + 'total' + qs, hits: base + 'hits' + qs + '&limit=100', refs: base + 'toprefs' + qs + '&limit=30',
+               systems: base + 'systems' + qs + '&limit=10', sizes: base + 'sizes' + qs + '&limit=10', locations: base + 'locations' + qs + '&limit=15' };
+  var names = Object.keys(urls);
+  var resps = UrlFetchApp.fetchAll(names.map(function (n) {
+    return { url: urls[n], muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } };
+  }));
+  var out = {};
+  names.forEach(function (n, i) {
+    var code = resps[i].getResponseCode();
+    if (code !== 200) { out[n] = { error: code }; return; }
+    var j = JSON.parse(resps[i].getContentText());
+    if (n === 'total') out.total = { total: j.total, events: j.total_events, days: (j.stats || []).map(function (s) { return { day: s.day, n: s.daily }; }) };
+    else if (n === 'hits') out.hits = (j.hits || []).map(function (h) {
+      return { path: h.path, title: h.title, event: !!h.event, n: h.count, days: (h.stats || []).map(function (s) { return s.daily; }) };
+    });
+    else out[n] = (j.stats || j.refs || []).map(function (s) { return { name: s.name || '(напрямую)', n: s.count }; });
+  });
+  return out;
 }
 
 /* ================= Подписка через бота ================= */

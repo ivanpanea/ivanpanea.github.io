@@ -515,16 +515,101 @@
   .archive-head p { margin: 0 0 6px; font: 800 13px/1.2 Montserrat, Arial, sans-serif; color: var(--gold-text); text-transform: uppercase; letter-spacing: .1em; }
   .archive-head h2 { margin: 0 0 8px; }
   .archive-head .lead { margin: 0 auto; max-width: 560px; font: 400 17px/1.5 "PT Serif", Georgia, serif; color: var(--muted); text-transform: none; letter-spacing: 0; }
+
+  /* ================= Навигация по разделам ================= */
+  .secnav { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); box-shadow: 0 4px 14px rgba(1,33,71,.06); }
+  .secnav ul { display: flex; gap: 8px; margin: 0 auto; padding: 10px 16px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; max-width: 1040px; }
+  .secnav ul::-webkit-scrollbar { display: none; }
+  .secnav li { flex: none; scroll-snap-align: start; }
+  .secnav a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 22px; border: 2px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; white-space: nowrap; font: 800 15px/1 Montserrat, Arial, sans-serif; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .secnav a:hover { border-color: var(--gold); }
+  .secnav a.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .secnav a.hot { background: var(--gold); border-color: var(--gold); }
+  .secnav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  h2[id] { scroll-margin-top: 76px; }
+  html { scroll-behavior: smooth; }
+
+  /* ================= Плитки «Что можно сделать» ================= */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 132px; padding: 14px; border-radius: 16px; text-decoration: none; color: var(--navy); background: var(--cream); border: 2px solid var(--line); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .tile:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 22px rgba(1,33,71,.10); }
+  .tile:active { transform: scale(.98); }
+  .tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .tile .ti { font-size: 30px; line-height: 1; }
+  .tile b { font: 900 16px/1.2 Montserrat, Arial, sans-serif; text-transform: uppercase; }
+  .tile small { display: block; margin-top: 4px; font: 600 13px/1.3 Montserrat, Arial, sans-serif; color: var(--muted); text-transform: none; }
+  .tile.main { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .tile.main small { color: #dfe5ee; }
+  .tile.gold { background: var(--gold); border-color: var(--gold); }
+  .tile.gold small { color: var(--navy); }
+  .tile .go { position: absolute; right: 14px; bottom: 12px; font: 900 22px/1 Montserrat, Arial, sans-serif; color: var(--gold); transition: transform .18s ease; }
+  .tile.gold .go { color: var(--navy); }
+  .tile:hover .go { transform: translateX(4px); }
+  @media (min-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } .tile { min-height: 150px; } }
+
+  /* ================= Карта ================= */
+  .f-map { display: grid; gap: 0; }
+  .pform .map-toggle, .map-toggle { display: flex; justify-self: stretch; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 10px; border: 2px dashed var(--gold); background: #fff; color: var(--navy); text-align: left; cursor: pointer; font: 800 16px/1.2 Montserrat, Arial, sans-serif; }
+  .pform .map-toggle:hover { background: var(--cream); transform: none; }
+  .map-toggle svg { width: 26px; height: 34px; flex: none; }
+  .map-toggle .txt { flex: 1; display: flex; flex-direction: column; }
+  .map-toggle small { font: 600 13px/1.3 Montserrat, Arial, sans-serif; color: var(--muted); margin-top: 3px; }
+  .map-box { margin-top: 10px; border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; background: #fff; }
+  .kmap { height: 300px; background: #e9eef5; position: relative; z-index: 0; isolation: isolate; }
+  .map-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; background: var(--cream); font: 700 14px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .map-bar .hint { flex: 1 1 100%; }
+  .pform .map-bar button, .map-bar button { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 800 14px Montserrat, Arial, sans-serif; cursor: pointer; justify-self: auto; }
+  .ideas-kmap { position: relative; z-index: 0; isolation: isolate; height: 360px; border: 2px solid var(--navy); border-radius: 14px; }
+  .kmap-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; font: 700 14px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .kmap-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; vertical-align: -2px; border: 2px solid var(--navy); }
+  .kmap-note { margin: 10px 0 0; padding: 12px 14px; background: var(--cream); border-left: 5px solid var(--gold); font-size: 16px; }
+  .kpin-drop { animation: kdrop .45s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 100%; }
+  @keyframes kdrop { 0% { transform: translateY(-30px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .leaflet-popup-content { font: 400 15px/1.4 "PT Serif", Georgia, serif; }
+  .leaflet-popup-content b { display: block; margin-bottom: 2px; font: 800 12px/1.3 Montserrat, Arial, sans-serif; color: var(--gold-text); text-transform: uppercase; }
+
+  /* ================= Форма: прогресс и галочки ================= */
+  .pf-progress { position: sticky; top: 66px; z-index: 5; margin: -8px 0 0; padding: 8px 0; background: var(--cream); }
+  .pf-progress .bar { height: 8px; border-radius: 8px; background: #e6dccb; overflow: hidden; }
+  .pf-progress i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 8px; transition: width .35s ease; }
+  .pf-progress span { display: block; margin-top: 4px; font: 800 13px/1.2 Montserrat, Arial, sans-serif; color: var(--muted); }
+  .pform .ok { border-color: #1e8e4e; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%231e8e4e'/%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 12px top 12px; padding-right: 42px; }
+  .pform select.ok { background-image: none; padding-right: 12px; }
+  .pf-done { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+  .pf-done svg { width: 56px; height: 56px; }
+  .pf-done circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: kdraw .6s ease forwards; }
+  .pf-done path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: kdraw .4s .5s ease forwards; }
+  @keyframes kdraw { to { stroke-dashoffset: 0; } }
+  .pform button { transition: transform .15s ease, background .15s ease; }
+  .pform button:hover { background: var(--navy-2); transform: translateY(-2px); }
+
+  /* ================= Подписка ================= */
+  .btn-sub { background: #229ED9; border-color: #229ED9; }
+  .btn-sub small { opacity: .95; }
+
+  /* ================= Микроанимации ================= */
+  .bb-btn { position: relative; overflow: hidden; }
+  .bb-btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: kshine 4.5s ease-in-out 1.5s infinite; }
+  @keyframes kshine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .budget-banner:hover .bb-btn { filter: brightness(1.05); }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .bb-btn::after, .kpin-drop, .pf-done circle, .pf-done path { animation: none; stroke-dashoffset: 0; }
+    .tile, .secnav a, .pf-progress i { transition: none; }
+  }
 </style>
 </head>
 <body>
 
 <a class="budget-banner" href="budget/" data-track="budget-banner">
   <span class="bb-in">
-    <span class="bb-kick">Новое · Комрат</span>
+    <span class="bb-kick" id="bb-kick">Новое · Комрат</span>
     <span class="bb-title">Народный бюджет Комрата 2027</span>
-    <span class="bb-sub">Идеи до 13 декабря включительно. Слушания 14 декабря, 10:00, ул. Третьякова, 36</span>
-    <span class="bb-btn">Предложить идею ›</span>
+    <span class="bb-sub" id="bb-sub">Идеи до 13 декабря включительно. Слушания 14 декабря, 10:00, ул. Третьякова, 36</span>
+    <span class="bb-btn" id="bb-btn">Предложить идею ›</span>
   </span>
 </a>
 
@@ -563,8 +648,87 @@
   </div>
 </header>
 
+<nav class="secnav" aria-label="Разделы сайта">
+  <ul>
+    <li><a href="#problem" data-track="nav-problem">✍️ Обращение</a></li>
+    <li><a class="hot" href="budget/" data-track="nav-budget" id="nav-budget">💰 Народный бюджет</a></li>
+    <li><a href="#kmap-h" data-track="nav-map">📍 Карта</a></li>
+    <li><a href="#program" data-track="nav-program">🏛 Работа в совете</a></li>
+    <li><a href="#video" data-track="nav-follow">🔔 Новости</a></li>
+    <li><a href="#contact" data-track="nav-contact">📞 Контакты</a></li>
+    <li><a href="#archive" data-track="nav-archive">🗂 Архив выборов</a></li>
+  </ul>
+</nav>
+
 <main class="wrap">
 
+  <section aria-labelledby="actions">
+    <h2 id="actions">Чем могу помочь</h2>
+    <p class="lead">Выберите, что вам нужно, — всё делается прямо на сайте.</p>
+    <div class="tiles">
+      <a class="tile main" href="#problem" data-track="tile-problem"><span class="ti" aria-hidden="true">✍️</span><span><b>Сообщить о проблеме</b><small>яма, мусор, вода, транспорт</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile gold" href="budget/" data-track="tile-budget" id="tile-budget"><span class="ti" aria-hidden="true">💰</span><span><b>Народный бюджет</b><small id="tile-budget-s">предложить идею до 13 декабря</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile" href="budget/kak-ustroen/" data-track="tile-explain"><span class="ti" aria-hidden="true">📊</span><span><b>Бюджет простыми словами</b><small>откуда деньги и кто решает</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile" href="#video" data-track="tile-follow" id="tile-follow"><span class="ti" aria-hidden="true">🔔</span><span><b>Получать новости</b><small>итоги, решения совета</small></span><span class="go" aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="problem">
+    <h2 id="problem">Сообщите о проблеме</h2>
+    <p class="lead">Яма на дороге, мусор, вода, транспорт, бродячие собаки? Напишите, что случилось и где. Каждое обращение я получаю сразу и беру в работу в муниципальном совете.</p>
+    <form class="pform" id="problem-form" data-endpoint="https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec" novalidate>
+      <div class="pf-progress" aria-hidden="true"><div class="bar"><i id="pf-prog"></i></div><span id="pf-prog-t">Заполнено 0 из 7</span></div>
+      <div class="row2">
+        <label>Имя<input name="name" required maxlength="60" autocomplete="given-name"></label>
+        <label>Фамилия<input name="surname" required maxlength="60" autocomplete="family-name"></label>
+      </div>
+      <div class="row2">
+        <label>Телефон<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+373 …" minlength="8"></label>
+        <label>Тема<select name="topic" required>
+          <option value="">Выберите</option>
+          <option>Дороги и тротуары</option>
+          <option>Вода и канализация</option>
+          <option>Мусор и чистота</option>
+          <option>Бродячие собаки</option>
+          <option>Транспорт</option>
+          <option>Детские сады и школы</option>
+          <option>Социальная помощь</option>
+          <option>Другое</option>
+        </select></label>
+      </div>
+      <label>Округ или район, улица, дом<input name="place" required maxlength="150" autocomplete="street-address"></label>
+      <div class="f-map">
+        <button type="button" class="map-toggle" id="pf-map-toggle" data-track="problem-map-open" aria-expanded="false">
+          <svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.8 1 25 15 39 15 39s14-14 14-24.2C29 7.2 22.7 1 15 1z" fill="#d89230"/><circle cx="15" cy="15" r="5.5" fill="#012147"/></svg>
+          <span class="txt">Отметить место на карте<small>необязательно, но так точнее</small></span><span aria-hidden="true">›</span>
+        </button>
+        <div class="map-box" id="pf-map-box" hidden>
+          <div class="kmap" id="pf-map" role="application" aria-label="Карта Комрата: нажмите, чтобы поставить точку"></div>
+          <div class="map-bar">
+            <span class="hint" id="pf-map-hint">Нажмите на карту там, где проблема.</span>
+            <button type="button" id="pf-map-geo" data-track="problem-map-geo">📍 Я сейчас здесь</button>
+            <button type="button" id="pf-map-clear" hidden>Убрать точку</button>
+          </div>
+        </div>
+        <input type="hidden" name="lat" id="pf-lat"><input type="hidden" name="lng" id="pf-lng">
+      </div>
+      <label>Какая проблема<textarea name="problem" required maxlength="3000"></textarea></label>
+      <label>Что, по-вашему, нужно сделать <small>необязательно</small><textarea name="action" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен(на), чтобы муниципальный советник Иван Паня использовал мои данные для работы с этим обращением. Данные не публикуются.</span></label>
+      <button type="submit" data-track="form-submit">Отправить обращение</button>
+      <p class="pf-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="kmap-h" id="kmap-sec">
+    <h2 id="kmap-h">Карта Комрата: что просят жители</h2>
+    <p class="lead">Обращения и идеи жителей на карте города. Публикую только суть и место, без имён и телефонов.</p>
+    <div class="ideas-kmap" id="ideas-kmap" role="region" aria-label="Карта обращений и идей жителей"></div>
+    <p class="kmap-legend"><span><i style="background:#d89230"></i>Идеи в бюджет</span><span><i style="background:#5b7db0"></i>Обращения</span></p>
+    <p class="kmap-note" id="kmap-note">Точки появятся, как только я опубликую первые обращения. Отметьте своё место в форме выше — так я быстрее найду проблему.</p>
+  </section>
   <section class="program" aria-labelledby="program">
     <h2 id="program">Работа в муниципальном совете</h2>
     <p class="lead">Я муниципальный советник муниципия Комрат. Вот что уже сделано в совете.</p>
@@ -591,44 +755,16 @@
       </details>
   </section>
 
-  <section aria-labelledby="problem">
-    <h2 id="problem">Сообщите о проблеме</h2>
-    <p class="lead">Яма на дороге, нет освещения, мусор, вода, транспорт? Напишите, что случилось и где. Каждое обращение я получаю сразу и беру в работу в муниципальном совете.</p>
-    <form class="pform" id="problem-form" data-endpoint="https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec" novalidate>
-      <div class="row2">
-        <label>Имя<input name="name" required maxlength="60" autocomplete="given-name"></label>
-        <label>Фамилия<input name="surname" required maxlength="60" autocomplete="family-name"></label>
-      </div>
-      <div class="row2">
-        <label>Телефон<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+373 …" minlength="8"></label>
-        <label>Тема<select name="topic" required>
-          <option value="">Выберите</option>
-          <option>Дороги и тротуары</option>
-          <option>Освещение</option>
-          <option>Вода и канализация</option>
-          <option>Мусор и чистота</option>
-          <option>Бродячие собаки</option>
-          <option>Транспорт</option>
-          <option>Детские сады и школы</option>
-          <option>Социальная помощь</option>
-          <option>Другое</option>
-        </select></label>
-      </div>
-      <label>Округ или район, улица, дом<input name="place" required maxlength="150" autocomplete="street-address"></label>
-      <label>Какая проблема<textarea name="problem" required maxlength="3000"></textarea></label>
-      <label>Что, по-вашему, нужно сделать <small>необязательно</small><textarea name="action" maxlength="2000"></textarea></label>
-      <label class="hp" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен(на), чтобы муниципальный советник Иван Паня использовал мои данные для работы с этим обращением. Данные не публикуются.</span></label>
-      <button type="submit" data-track="form-submit">Отправить обращение</button>
-      <p class="pf-status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
   <section aria-labelledby="video">
     <h2 id="video">Следите за моей работой</h2>
     <p class="lead">Открыто рассказываю, что делаю для Комрата, разбираю проблемы жителей и отвечаю на ваши вопросы. Подпишитесь там, где вам удобно:</p>
 
     <div class="links social">
+      <a class="btn btn-sub" id="sub-btn" hidden target="_blank" rel="noopener" data-track="subscribe-bot">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path fill="#229ED9" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
+        <span class="txt">Новости в Telegram-боте<small>итоги и решения совета, без рекламы</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
       <a class="btn" data-track="social-facebook" href="https://www.facebook.com/ivan.pana.2025/" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1877F2"/><path fill="#fff" d="M17.6 26v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V8.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4h-2.8v3.2h2.8V26h3.4z"/></svg>
         <span class="txt">Facebook<small>ivan.pana.2025</small></span>
@@ -1715,6 +1851,111 @@
   }
 })();
 </script>
+<script src="js/kmap.js"></script>
+<script>
+/* Навигация по разделам, плитки, карта, подписка, баннер бюджета, плавное появление. */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxS3whMtzwksA0QdZRXc55Poz90j8iDA1Yz5_Z287M5myBdpjFcllfpRTfZ68oWaXs/exec';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* --- подсветка текущего раздела в меню --- */
+  var nav = document.querySelector('.secnav ul');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy() {
+    var y = window.scrollY + 120, cur = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      if (on && !a.classList.contains('on')) {
+        var li = a.parentNode;
+        nav.scrollTo({ left: li.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      a.classList.toggle('on', on);
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { spy(); ticking = false; });
+  }, { passive: true });
+  spy();
+
+  /* --- баннер и плитка бюджета меняются сами по датам (время Кишинёва) --- */
+  var now = Date.now();
+  var IDEAS_END = Date.parse('2026-12-13T23:59:59+02:00'), HEAR = Date.parse('2026-12-14T10:00:00+02:00'), HEAR_END = Date.parse('2026-12-14T14:00:00+02:00');
+  function setBanner(k, sub, btn, tile) {
+    document.getElementById('bb-kick').textContent = k;
+    document.getElementById('bb-sub').textContent = sub;
+    document.getElementById('bb-btn').textContent = btn;
+    document.getElementById('tile-budget-s').textContent = tile;
+  }
+  if (now > IDEAS_END && now < HEAR) setBanner('Сегодня · Комрат', 'Публичные слушания по бюджету 2027 сегодня в 10:00, ул. Третьякова, 36. Приходите!', 'Подробнее ›', 'слушания сегодня в 10:00');
+  else if (now >= HEAR && now < HEAR_END) setBanner('Сейчас · Комрат', 'Идут публичные слушания по бюджету 2027: ул. Третьякова, 36, зал заседаний.', 'Подробнее ›', 'слушания идут сейчас');
+  else if (now >= HEAR_END) setBanner('Итоги · Комрат', 'Слушания прошли. Все идеи жителей и как Совет проголосует по каждой — на странице бюджета.', 'Что дальше ›', 'итоги и что дальше');
+
+  /* --- форма обращения: карта, прогресс, галочки --- */
+  var f = document.getElementById('problem-form');
+  if (f && window.KMap) {
+    var REQ = Array.prototype.slice.call(f.querySelectorAll('[required]'));
+    var prog = document.getElementById('pf-prog'), progT = document.getElementById('pf-prog-t');
+    var upd = function () {
+      var n = 0;
+      REQ.forEach(function (el) {
+        var good = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+        if (good) n++;
+        if (el.type !== 'checkbox') el.classList.toggle('ok', good);
+      });
+      prog.style.width = Math.round(n / REQ.length * 100) + '%';
+      progT.textContent = n === REQ.length ? 'Всё заполнено — можно отправлять ✓' : 'Заполнено ' + n + ' из ' + REQ.length;
+    };
+    f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+    var pk = KMap.picker({
+      toggle: document.getElementById('pf-map-toggle'), box: document.getElementById('pf-map-box'),
+      map: document.getElementById('pf-map'), hint: document.getElementById('pf-map-hint'),
+      geo: document.getElementById('pf-map-geo'), clear: document.getElementById('pf-map-clear'),
+      lat: document.getElementById('pf-lat'), lng: document.getElementById('pf-lng')
+    });
+    window.pfReset = function () { pk.clear(); setTimeout(upd, 0); };
+  }
+
+  /* --- данные с сервера: опубликованные точки и имя бота --- */
+  var stats = fetch(API + '?stats=1').then(function (r) { return r.json(); }).catch(function () { return null; });
+  stats.then(function (res) {
+    if (!res || !res.bot || !/^[A-Za-z0-9_]{5,32}$/.test(res.bot)) return;
+    var url = 'https://t.me/' + res.bot + '?start=main';
+    var b = document.getElementById('sub-btn'); b.href = url; b.hidden = false;
+    var t = document.getElementById('tile-follow'); t.href = url; t.target = '_blank'; t.rel = 'noopener';
+    t.querySelector('small').textContent = 'в Telegram, без рекламы';
+  });
+
+  /* --- общая карта грузится, когда до неё долистали --- */
+  var mapEl = document.getElementById('ideas-kmap'), mapDone = false;
+  function showMap() {
+    if (mapDone || !window.KMap) return; mapDone = true;
+    stats.then(function (res) {
+      return KMap.ideas(mapEl, res && res.ideas || []);
+    }).then(function (n) {
+      if (n) document.getElementById('kmap-note').hidden = true;
+    }).catch(function () { mapEl.hidden = true; });
+  }
+  if (hasIO) {
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { showMap(); o.disconnect(); } }, { rootMargin: '300px' }).observe(mapEl);
+  } else showMap();
+
+  /* --- плавное появление разделов --- */
+  if (hasIO && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    Array.prototype.forEach.call(document.querySelectorAll('main > section'), function (el, i) {
+      if (i === 0) return;
+      el.classList.add('reveal'); io.observe(el);
+    });
+  }
+})();
+</script>
 <script>
 /* Счётчик посещений (GoatCounter, ivanpanea.goatcounter.com) без внешних скриптов:
    просмотр страницы при загрузке и нажатия на ссылки с атрибутом data-track.
@@ -1749,6 +1990,18 @@
     new Image().src = URL + q;
   }
   hit(location.pathname, document.title, false);
+  window.gcHit = hit;
+  /* Какие разделы люди реально видят: событие «seen-…» один раз за заход. */
+  if ('IntersectionObserver' in window) {
+    var seenIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        seenIO.unobserve(e.target);
+        hit('seen-' + e.target.id, 'Раздел: ' + e.target.textContent.trim().slice(0, 60), true);
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(document.querySelectorAll('h2[id]'), function (h) { seenIO.observe(h); });
+  }
   Array.prototype.forEach.call(document.querySelectorAll('video[data-track]'), function (v) {
     v.addEventListener('play', function () {
       if (v.getAttribute('data-counted')) return;
@@ -1790,7 +2043,9 @@
       .then(function (res) {
         if (!res || !res.ok) throw new Error('fail');
         f.reset(); t0 = Date.now();
-        st.textContent = 'Спасибо! Обращение' + (res.n ? ' № ' + res.n : '') + ' получено. Я свяжусь с вами по указанному телефону.';
+        if (window.pfReset) window.pfReset();
+        st.innerHTML = '<span class="pf-done"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#1e8e4e" stroke-width="4"/><path d="M17 29l7 7 15-16" fill="none" stroke="#1e8e4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></span>';
+        st.querySelector('.pf-done > span').textContent = 'Спасибо! Обращение' + (res.n ? ' № ' + res.n : '') + ' получено. Я свяжусь с вами по указанному телефону.';
       })
       .catch(function () { st.textContent = 'Не получилось отправить. Проверьте интернет или позвоните: ' + PHONE + '.'; })
       .then(function () { btn.disabled = false; });
