@@ -309,9 +309,11 @@ function gcStats_(since) {
   var urls = { total: base + 'total' + qs, hits: base + 'hits' + qs + '&limit=100', refs: base + 'toprefs' + qs + '&limit=30',
                systems: base + 'systems' + qs + '&limit=10', sizes: base + 'sizes' + qs + '&limit=10', locations: base + 'locations' + qs + '&limit=15' };
   var names = Object.keys(urls);
-  var resps = UrlFetchApp.fetchAll(names.map(function (n) {
-    return { url: urls[n], muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } };
-  }));
+  var req = function (n) { return { url: urls[n], muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }; };
+  /* GoatCounter разрешает 4 запроса в секунду — шлём двумя партиями по 3 */
+  var resps = UrlFetchApp.fetchAll(names.slice(0, 3).map(req));
+  Utilities.sleep(1100);
+  resps = resps.concat(UrlFetchApp.fetchAll(names.slice(3).map(req)));
   var out = {};
   names.forEach(function (n, i) {
     var code = resps[i].getResponseCode();
