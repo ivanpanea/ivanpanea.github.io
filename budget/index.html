@@ -44,6 +44,10 @@
   /* ---------- Шапка ---------- */
   .top { background: var(--navy); color: #fff; border-bottom: 5px solid var(--gold); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 0; }
+  .home { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 14px 8px 8px; border: 2px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; text-decoration: none; font: 800 13px/1 Montserrat, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+  .home svg { width: 18px; height: 18px; color: var(--gold); }
+  .home:hover, .home:focus-visible { background: rgba(255,255,255,.12); border-color: var(--gold); }
+  footer .homelink { display: inline-block; margin-top: 12px; min-height: 44px; padding: 12px 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
   .brand { font: 800 13px/1.2 Montserrat, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
   .hero { padding: 18px 0 24px; }
   .hero h1 { margin: 0; font-weight: 900; font-size: clamp(36px, 11vw, 60px); line-height: .98; text-transform: uppercase; letter-spacing: -.01em; }
@@ -247,6 +251,7 @@
 <header class="top">
   <div class="wrap">
     <div class="bar">
+      <a class="home" href="../" data-track="budget-home-top" aria-label="На главную страницу сайта Ивана Пани"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="home">Главная</span></a>
       <span class="brand" data-i18n="brand">Комрат · бюджет 2027</span>
     </div>
     <div class="hero">
@@ -462,7 +467,8 @@
 <footer>
   <div class="wrap">
     <b data-i18n="sign">Инициатива муниципального советника Ивана Пани</b><br>
-    <span data-i18n="city">Комрат, 2026</span>
+    <span data-i18n="city">Комрат, 2026</span><br>
+    <a class="homelink" href="../" data-track="budget-home-footer" data-i18n="homeFull">‹ Главная страница сайта Ивана Пани</a>
   </div>
 </footer>
 
@@ -487,6 +493,7 @@ var T = {
   ru: {
     title: 'Народный бюджет Комрата 2027',
     brand: 'Комрат · бюджет 2027',
+    home: 'Главная', homeFull: '‹ Главная страница сайта Ивана Пани',
     h1a: 'Народный', h1b: 'бюджет 2027',
     sub: 'Что нужно изменить на вашей улице, во дворе, в Комрате? Напишите. Все идеи я представлю на публичных слушаниях по бюджету города на 2027 год.',
     f1b: 'Публичные слушания: 14 декабря 2026, 10:00',
