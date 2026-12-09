@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бюджет Комрата простыми словами</title>
+<meta name="description" content="Откуда у Комрата деньги, на что они идут, кто и когда решает и как житель может повлиять. Объясняет муниципальный советник Иван Паня.">
+<meta property="og:title" content="Бюджет Комрата простыми словами">
+<meta property="og:description" content="Откуда деньги, куда идут, кто решает и как повлиять. Без воды.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ivanpanea.github.io/budget/kak-ustroen/">
+<meta property="og:image" content="https://ivanpanea.github.io/img/og-budget.jpg?v=13dec">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#012147">
+<link rel="icon" type="image/png" sizes="512x512" href="../../img/icon-512.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #012147; --navy-2: #0b2d5a; --gold: #d89230; --gold-text: #8a5a0f; --cream: #faf3e8; --ink: #1b2433; --muted: #4a5568; --line: #e6dccb; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.55 "PT Serif", Georgia, serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, .btn, .kicker, .chip { font-family: Montserrat, Arial, sans-serif; }
+  a { color: var(--navy); }
+  .top { background: var(--navy); color: #fff; border-bottom: 5px solid var(--gold); padding: 14px 0 28px; }
+  .back { display: inline-block; min-height: 44px; padding: 10px 0; color: var(--gold); font: 800 14px Montserrat, Arial, sans-serif; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; }
+  h1 { margin: 8px 0 0; font-weight: 900; font-size: clamp(32px, 9vw, 54px); line-height: 1; text-transform: uppercase; }
+  h1 span { color: var(--gold); display: block; }
+  .top p { margin: 14px 0 0; color: #e3e8f0; }
+  section { padding: 34px 0 4px; }
+  h2 { margin: 0 0 10px; font-size: 23px; font-weight: 900; color: var(--navy); text-transform: uppercase; line-height: 1.15; }
+  h2 small { display: block; font-size: 14px; color: var(--gold-text); letter-spacing: .06em; }
+  p { margin: 0 0 12px; }
+
+  /* Схема: доходы → бюджет → расходы */
+  .flow { margin: 8px 0 0; text-align: center; }
+  .flow .row { display: grid; gap: 8px; }
+  .flow .src { grid-template-columns: repeat(3, 1fr); }
+  .flow .dst { grid-template-columns: repeat(2, 1fr); }
+  .flow .row span { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px; border-radius: 10px; font: 800 14px/1.25 Montserrat, Arial, sans-serif; }
+  .flow .src span { background: var(--navy); color: #fff; }
+  .flow .dst span { background: var(--cream); color: var(--navy); border: 2px solid var(--line); }
+  .flow .pipe { width: 6px; height: 34px; margin: 6px auto; border-radius: 3px;
+    background: repeating-linear-gradient(180deg, var(--gold) 0 8px, transparent 8px 16px); background-size: 6px 16px; animation: run .8s linear infinite; }
+  .flow .pipe.out { background-image: repeating-linear-gradient(180deg, #5b7db0 0 8px, transparent 8px 16px); }
+  @keyframes run { to { background-position: 0 16px; } }
+  .flow .hub { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; width: 150px; height: 150px; border-radius: 50%; background: var(--gold); color: var(--navy); font: 800 14px/1.25 Montserrat, Arial, sans-serif; box-shadow: 0 0 0 8px rgba(216,146,48,.2); animation: breathe 3s ease-in-out infinite; }
+  .flow .hub b { display: block; font-size: 20px; font-weight: 900; text-transform: uppercase; }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 14px rgba(216,146,48,.08); } }
+  @media (min-width: 640px) { .flow .dst { grid-template-columns: repeat(3, 1fr); } }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cards li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 14px; border: 2px solid var(--line); border-radius: 14px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .cards li:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 18px rgba(1,33,71,.08); }
+  .cards .ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--navy); font-size: 24px; }
+  .cards.out .ic { background: var(--cream); }
+  .cards b { display: block; font: 900 16px/1.25 Montserrat, Arial, sans-serif; color: var(--navy); text-transform: uppercase; }
+  .cards span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .cards li.big { border-color: var(--gold); background: var(--cream); }
+  .chip { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 20px; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 900; vertical-align: 2px; }
+
+  /* Календарь */
+  .time { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
+  .time::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 4px; background: var(--line); border-radius: 4px; }
+  .time .fill { position: absolute; left: 9px; top: 6px; width: 4px; height: 0; background: var(--gold); border-radius: 4px; transition: height 1.4s ease; }
+  .time li { position: relative; padding: 0 0 18px 14px; }
+  .time li::before { content: ""; position: absolute; left: -24px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--line); transition: border-color .3s ease, background .3s ease; }
+  .time li.past::before { border-color: var(--gold); background: var(--gold); }
+  .time li.now::before { border-color: var(--navy); background: var(--gold); animation: ping 1.8s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(216,146,48,.7); } 100% { box-shadow: 0 0 0 14px rgba(216,146,48,0); } }
+  .time b { display: block; font: 900 15px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); text-transform: uppercase; }
+  .time small { font: 800 13px Montserrat, Arial, sans-serif; color: var(--gold-text); }
+  .time .here { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: var(--navy); color: var(--gold); font: 900 12px Montserrat, Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+  .time p { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+
+  .note { padding: 14px 16px; background: var(--cream); border-left: 5px solid var(--gold); font-size: 16px; }
+  details { border: 2px solid var(--line); border-radius: 12px; margin: 0 0 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 44px 14px 16px; min-height: 52px; font: 800 16px/1.35 Montserrat, Arial, sans-serif; color: var(--navy); list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 16px; top: 11px; font-size: 24px; color: var(--gold); transition: transform .25s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .a { padding: 0 16px 14px; font-size: 17px; }
+  .laws { margin: 0; padding-left: 20px; font-size: 16px; }
+  .laws li { margin-bottom: 6px; }
+
+  .btn { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; margin: 0 0 12px; padding: 12px 18px; border-radius: 14px; text-decoration: none; color: #fff; font-weight: 800; font-size: 17px; background: var(--navy); border: 2px solid var(--navy); transition: transform .15s ease, background .15s ease; }
+  .btn:hover { background: var(--navy-2); transform: translateY(-2px); }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); text-transform: uppercase; font-weight: 900; }
+  .btn .txt { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+  .btn small { font-weight: 600; font-size: 14px; opacity: .85; margin-top: 3px; text-transform: none; }
+  .btn .arrow { font-size: 22px; }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  footer { margin-top: 36px; padding: 20px 0 28px; border-top: 4px solid var(--gold); background: var(--navy); color: #dfe5ee; text-align: center; font: 700 15px/1.5 Montserrat, Arial, sans-serif; }
+  footer b { color: #fff; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../" data-track="explain-back">‹ Народный бюджет 2027</a>
+    <h1>Бюджет Комрата<span>простыми словами</span></h1>
+    <p>Бюджет муниципия — это план на год: сколько денег город получит и на что их потратит. Проект готовит примэрия, утверждает Муниципальный совет, а жители имеют право высказаться до голосования.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h"><small>Коротко</small>Как движутся деньги</h2>
+    <div class="flow" role="img" aria-label="Схема: налоги, трансферты и гранты поступают в бюджет муниципия, оттуда идут на детские сады, дороги, благоустройство, культуру и спорт, социальную помощь, содержание примэрии и резерв">
+      <div class="row src"><span>Местные налоги и сборы</span><span>Трансферты: страна и Гагаузия</span><span>Гранты, аренда, услуги</span></div>
+      <div class="pipe" aria-hidden="true"></div>
+      <div class="hub"><b>Бюджет</b>мун. Комрат на год</div>
+      <div class="pipe out" aria-hidden="true"></div>
+      <div class="row dst"><span>Детские сады</span><span>Дороги и тротуары</span><span>Благоустройство</span><span>Культура и спорт</span><span>Социальная помощь</span><span>Примэрия и резерв</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="in-h">
+    <h2 id="in-h"><small>Доходы</small>Откуда у города деньги</h2>
+    <ul class="cards">
+      <li><span class="ic">🏠</span><div><b>Местные налоги и сборы</b><span>Налог на недвижимость и местные сборы — например, за торговые точки, рекламу, благоустройство. Их ставки утверждает Совет.</span></div></li>
+      <li><span class="ic">💼</span><div><b>Часть подоходного налога</b><span>Доля налога с зарплат работающих жителей и предприятий города, которая по закону остаётся в местном бюджете.</span></div></li>
+      <li class="big"><span class="ic">🏛</span><div><b>Трансферты <span class="chip">самое крупное</span></b><span>Деньги из бюджета страны и АТО Гагаузия. Целевые идут на конкретное, прежде всего на детские сады. Общие — на выравнивание, город сам решает, куда их направить.</span></div></li>
+      <li><span class="ic">🤝</span><div><b>Гранты и проекты</b><span>Средства доноров, фондов и программ развития. Обычно требуют софинансирования из городского бюджета.</span></div></li>
+      <li><span class="ic">🔑</span><div><b>Аренда и платные услуги</b><span>Плата за аренду муниципального имущества и земли, услуги муниципальных учреждений.</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h"><small>Расходы</small>Куда идут деньги</h2>
+    <ul class="cards out">
+      <li class="big"><span class="ic">🧸</span><div><b>Детские сады <span class="chip">самое крупное</span></b><span>Зарплаты воспитателей и персонала, питание, отопление, ремонт зданий.</span></div></li>
+      <li><span class="ic">🛣</span><div><b>Дороги и тротуары</b><span>Ремонт и содержание улиц, ямочный ремонт, разметка, расчистка зимой.</span></div></li>
+      <li><span class="ic">🌳</span><div><b>Благоустройство</b><span>Парки, скверы, детские площадки, озеленение, уборка, кладбища.</span></div></li>
+      <li><span class="ic">🎭</span><div><b>Культура, спорт, молодёжь</b><span>Дома культуры, городские праздники, спортивные секции и площадки.</span></div></li>
+      <li><span class="ic">🤲</span><div><b>Социальная помощь</b><span>Поддержка нуждающихся семей, пожилых людей и людей с инвалидностью.</span></div></li>
+      <li><span class="ic">🏢</span><div><b>Примэрия и резерв</b><span>Зарплаты сотрудников и содержание здания. Резервный фонд — на непредвиденные случаи.</span></div></li>
+      <li><span class="ic">🏗</span><div><b>Капитальные вложения</b><span>Новые объекты и крупные ремонты. Именно здесь чаще всего находятся деньги на идеи жителей.</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="when-h">
+    <h2 id="when-h"><small>Кто и когда</small>Как принимают бюджет</h2>
+    <ol class="time" id="time">
+      <i class="fill" id="time-fill" aria-hidden="true"></i>
+      <li class="past"><small>Лето — осень</small><b>Государство и Гагаузия сообщают суммы трансфертов</b><p>От этого зависит большая часть доходов города.</p></li>
+      <li class="past"><small>Осень</small><b>Примэрия составляет проект</b><p>Считает доходы и распределяет расходы по статьям.</p></li>
+      <li class="now"><small>14 декабря 2026, 10:00</small><b>Публичные слушания</b><p>Закон о прозрачности (239/2008) даёт жителям право высказаться до голосования. Здесь прозвучат идеи «Народного бюджета».</p><span class="here">Мы здесь</span></li>
+      <li><small>Декабрь</small><b>Совет утверждает бюджет</b><p>Советники могут вносить поправки. Если поправка добавляет расходы, нужно указать, откуда взять деньги.</p></li>
+      <li><small>Весь год</small><b>Примэрия исполняет, Совет уточняет</b><p>В течение года бюджет можно менять решением Совета.</p></li>
+      <li><small>После года</small><b>Отчёт об исполнении</b><p>Совет рассматривает, сколько и на что фактически потрачено.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="you-h">
+    <h2 id="you-h"><small>Что можете вы</small>Как житель может повлиять</h2>
+    <a class="btn gold" href="../#form" data-track="explain-idea"><span class="txt">Предложить идею<small>до 13 декабря включительно</small></span><span class="arrow">›</span></a>
+    <details><summary>Прийти на публичные слушания</summary><div class="a">14 декабря 2026, 10:00, ул. Третьякова, 36, здание примэрии, 1 этаж, зал заседаний. Вход свободный, можно выступить.</div></details>
+    <details><summary>Обратиться к муниципальному советнику</summary><div class="a">Советник может внести поправку к проекту бюджета и отстаивать её на заседании Совета. Пишите или звоните: <a href="tel:+37379168917">+373 79 16 89 17</a> (Viber, WhatsApp, Telegram).</div></details>
+    <details><summary>Запросить информацию в примэрии</summary><div class="a">Любой житель вправе запросить информацию о бюджете. Примэрия Комрата: <a href="tel:+37329822660">0 (298) 2-26-60</a>, <a href="mailto:primaria.comrat@apl.gov.md">primaria.comrat@apl.gov.md</a>.</div></details>
+    <p class="note">Точные суммы проекта бюджета на 2027 год пока не опубликованы. Как только они появятся, разберу их здесь в цифрах.</p>
+  </section>
+
+  <section aria-labelledby="law-h">
+    <h2 id="law-h"><small>Для тех, кто хочет глубже</small>На каких законах это держится</h2>
+    <ul class="laws">
+      <li>Закон № 436/2006 о местном публичном управлении — полномочия Совета и примара.</li>
+      <li>Закон № 397/2003 о местных публичных финансах — доходы и расходы местных бюджетов.</li>
+      <li>Закон № 181/2014 о публичных финансах и бюджетно-налоговой ответственности — общие правила бюджета.</li>
+      <li>Закон № 239/2008 о прозрачности процесса принятия решений — публичные консультации и слушания.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Объясняет муниципальный советник Иван Паня</b><br>Комрат, 2026</div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fill = document.getElementById('time-fill'), now = document.querySelector('.time li.now');
+  function setFill() { fill.style.height = (now.offsetTop + 14) + 'px'; }
+  if (!('IntersectionObserver' in window) || reduce) { setFill(); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.querySelector('#time')) setTimeout(setFill, 200);
+    });
+  }, { threshold: 0.12 });
+  Array.prototype.forEach.call(document.querySelectorAll('main section'), function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  if (location.hostname !== 'ivanpanea.github.io') return;
+  try { if (localStorage.getItem('skipgc') === 't') return; } catch (e) {}
+  var URL = 'https://ivanpanea.goatcounter.com/count';
+  function hit(path, title, isEvent) {
+    new Image().src = URL + '?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title || document.title) +
+      '&r=' + encodeURIComponent(isEvent ? '' : document.referrer) + (isEvent ? '&e=true' : '') + '&rnd=' + Math.random().toString(36).slice(2);
+  }
+  hit(location.pathname, document.title, false);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+    if (a) hit(a.getAttribute('data-track'), (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), true);
+  });
+})();
+</script>
+</body>
+</html>

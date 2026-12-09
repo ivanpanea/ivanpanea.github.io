@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -175,6 +176,57 @@
   .dock .call svg { width: 24px; height: 24px; }
   .dock a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
+  /* ---------- Карта ---------- */
+  .f-map { margin: 0 0 14px; }
+  .map-toggle { width: 100%; justify-content: flex-start; }
+  .map-box { margin: 10px 0 0; border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; }
+  .map { height: 300px; background: #e9eef5; }
+  .map-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; background: var(--cream); font: 700 14px/1.3 Montserrat, Arial, sans-serif; color: var(--navy); }
+  .map-bar .hint { flex: 1 1 100%; }
+  .map-bar button { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 800 14px Montserrat, Arial, sans-serif; cursor: pointer; }
+  .map-bar button.pin-set { background: var(--navy); color: #fff; }
+  .ideas-map { height: 340px; margin: 0 0 14px; border: 2px solid var(--navy); border-radius: 12px; }
+  .pin { width: 30px; height: 40px; }
+  .pin-drop { animation: drop .45s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 100%; }
+  @keyframes drop { 0% { transform: translateY(-30px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .leaflet-popup-content { font: 400 15px/1.4 "PT Serif", Georgia, serif; }
+  .leaflet-popup-content b { display: block; font: 800 13px/1.3 Montserrat, Arial, sans-serif; color: var(--gold-text); text-transform: uppercase; }
+
+  /* ---------- Подписка ---------- */
+  .sub-box { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--navy); color: #fff; }
+  .sub-box h3 { margin: 0 0 6px; font: 900 18px/1.2 Montserrat, Arial, sans-serif; color: var(--gold); text-transform: uppercase; }
+  .sub-box p { margin: 0 0 12px; font-size: 16px; color: #dfe5ee; }
+  .sub-box .btn { background: #229ED9; border-color: #229ED9; }
+  .explain-link { margin-top: 12px; }
+
+  /* ---------- Микроанимации ---------- */
+  .progress { position: sticky; top: 0; z-index: 500; margin: 0 -16px 14px; padding: 8px 16px; background: #fff; box-shadow: 0 6px 10px -8px rgba(1,33,71,.35); }
+  .progress-bar { height: 8px; border-radius: 8px; background: #e6ebf3; overflow: hidden; }
+  .progress-bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 8px; transition: width .35s ease; }
+  .progress span { display: block; margin-top: 4px; font: 800 13px/1.2 Montserrat, Arial, sans-serif; color: var(--muted); }
+  .f { position: relative; }
+  .f.ok > span::after { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 8px; border-radius: 50%; background: #1e8e4e; color: #fff; font-size: 12px; animation: pop .3s ease; vertical-align: 1px; }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  .cta { position: relative; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+  .cta::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 4.5s ease-in-out 1.5s infinite; }
+  @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.28); }
+  .btn { transition: background .15s ease, transform .15s ease; }
+  .btn:active { transform: scale(.985); }
+  .check { width: 84px; height: 84px; margin: 0 auto 6px; display: block; }
+  .check circle { stroke-dasharray: 230; stroke-dashoffset: 230; animation: draw .6s ease forwards; }
+  .check path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .4s .5s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .form-err { animation: shake .35s ease; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .check circle, .check path { stroke-dashoffset: 0; }
+  }
+
   @media (min-width: 900px) {
     body { padding-bottom: 0; }
     .dock { display: none; }
@@ -221,6 +273,7 @@
     <h2 id="form-h" data-i18n="formH">Ваша идея</h2>
     <form id="idea-form" class="idea-form" novalidate>
       <p class="lead" data-i18n="formLead">Все поля обязательны, заполнение займёт пару минут.</p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar"><i id="prog"></i></div><span id="prog-t">Заполнено 0 из 9</span></div>
 
       <fieldset>
         <legend data-i18n="lgIdea">Ваше предложение</legend>
@@ -241,6 +294,22 @@
         <label class="f"><span data-i18n="lPlace">Где именно: улица, двор, район</span>
           <input name="place" required maxlength="150" autocomplete="off" data-i18n-ph="phPlace" placeholder="Например: ул. Ленина, двор дома 120">
         </label>
+        <div class="f-map">
+          <button type="button" class="btn btn-light map-toggle" id="map-toggle" data-track="budget-map-open" aria-expanded="false">
+            <svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.8 1 25 15 39 15 39s14-14 14-24.2C29 7.2 22.7 1 15 1z" fill="#d89230"/><circle cx="15" cy="15" r="5.5" fill="#012147"/></svg>
+            <span class="txt">Отметить место на карте<small>необязательно, но так точнее</small></span><span class="arrow" aria-hidden="true">›</span>
+          </button>
+          <div class="map-box" id="map-box" hidden>
+            <div class="map" id="pick-map" role="application" aria-label="Карта Комрата: нажмите, чтобы поставить точку"></div>
+            <div class="map-bar">
+              <span class="hint" id="map-hint">Нажмите на карту там, где нужно что-то сделать.</span>
+              <button type="button" id="map-geo" data-track="budget-map-geo">📍 Я сейчас здесь</button>
+              <button type="button" id="map-clear" hidden>Убрать точку</button>
+            </div>
+          </div>
+          <input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+        </div>
+
         <label class="f"><span data-i18n="lProblem">В чём проблема</span>
           <textarea name="problem" required maxlength="1500" rows="3" data-i18n-ph="phProblem" placeholder="Что сейчас не так"></textarea>
         </label>
@@ -279,6 +348,7 @@
     </form>
 
     <div class="done" id="done" hidden tabindex="-1">
+      <svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="#d89230" stroke-width="5"/><path d="M26 43l11 11 21-23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <p class="done-n" id="done-n"></p>
       <h3 data-i18n="doneH">Заявка принята</h3>
       <p data-i18n="doneP">Идеи прозвучат на публичных слушаниях 14 декабря. Спасибо!</p>
@@ -303,6 +373,15 @@
       </div>
       <p class="copied" id="copied" role="status" hidden data-i18n="copied">Ссылка скопирована</p>
     </div>
+
+    <div class="sub-box" id="sub-box" hidden>
+      <h3>Узнать, чем всё закончится</h3>
+      <p>Подпишитесь на бота в Telegram: пришлю итоги слушаний и как Совет проголосовал по вашим идеям. Без рекламы, отписаться можно одной командой /stop.</p>
+      <a class="btn" id="sub-link" target="_blank" rel="noopener" data-track="budget-subscribe">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path fill="#229ED9" d="M7.2 15.6l15.4-6c.7-.3 1.4.2 1.1 1.4l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-3-1.9 1.9c-.2.2-.4.4-.9.4l.3-4.1 7.5-6.8c.3-.3-.1-.5-.5-.2l-9.3 5.9-4-1.3c-.9-.3-.9-.9.2-1.3z"/></svg>
+        <span class="txt">Получать новости в Telegram<small>бот Ивана Пани</small></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
   </section>
 
   <section aria-labelledby="how-h">
@@ -313,11 +392,16 @@
       <li><div><h3 data-i18n="s3h">Решение принимает Совет</h3><p data-i18n="s3p">Внесу идеи поправками к проекту бюджета и буду их отстаивать. Как Совет проголосовал по каждой поправке, опубликую здесь.</p></div></li>
     </ol>
     <p class="honest" data-i18n="honest">Это инициатива муниципального советника, а не официальный бюджет участия примэрии. Я не обещаю, что всё будет профинансировано. Обещаю, что каждая идея прозвучит, а по каждой я отчитаюсь.</p>
+    <a class="btn btn-light explain-link" href="kak-ustroen/" data-track="budget-explain">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="5" height="12" fill="#d89230"/><rect x="13.5" y="9" width="5" height="19" fill="#012147"/><rect x="23" y="4" width="5" height="24" fill="#d89230"/></svg>
+      <span class="txt">Бюджет Комрата простыми словами<small>откуда деньги, куда идут, кто решает</small></span><span class="arrow" aria-hidden="true">›</span>
+    </a>
   </section>
 
   <section aria-labelledby="ideas-h">
     <h2 id="ideas-h" data-i18n="ideasH">Полученные идеи</h2>
     <p class="count"><b id="count">0</b><span data-i18n="countL">идей принято</span></p>
+    <div class="ideas-map" id="ideas-map" hidden role="region" aria-label="Карта опубликованных идей"></div>
     <ul class="ideas" id="ideas"></ul>
     <p class="ideas-empty" id="ideas-empty" data-i18n="ideasEmpty">Первые идеи появятся здесь в ближайшие дни. Публикуется только суть идеи и место, без имён, телефонов и адресов.</p>
   </section>
@@ -482,7 +566,7 @@ var T = {
     done.hidden = !sent;
     document.getElementById('form-closed').hidden = !isClosed;
   }
-  function showErr(key) { errBox.textContent = T[lang][key]; errBox.hidden = false; }
+  function showErr(key) { errBox.textContent = T[lang][key]; errBox.hidden = true; void errBox.offsetWidth; errBox.hidden = false; }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -506,7 +590,7 @@ var T = {
         if (!res || !res.ok) throw new Error(res && res.error || 'fail');
         sent = true;
         document.getElementById('done-n').textContent = res.n ? '№ ' + res.n : '✓';
-        form.reset(); form.classList.remove('was-checked');
+        form.reset(); form.classList.remove('was-checked'); clearPin(); updateProgress();
         setupForm();
         done.focus();
         loadStats();
@@ -526,8 +610,148 @@ var T = {
       if (!res || !res.ok) return;
       IDEAS = res.ideas || [];
       IDEAS_TOTAL = res.count;
-      renderIdeas(); apply(lang);
+      setupSubscribe(res.bot);
+      renderIdeas(); apply(lang); renderIdeasMap();
     }).catch(function () {});
+  }
+
+
+  /* ---------- Карта (Leaflet + OpenStreetMap, грузится только когда нужна) ---------- */
+  var CENTER = [46.2985, 28.6560], BOUNDS = [[46.24, 28.56], [46.36, 28.76]];
+  var leafletP = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletP) return leafletP;
+    leafletP = new Promise(function (ok, fail) {
+      var sc = document.createElement('script');
+      sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      sc.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+      sc.crossOrigin = '';
+      sc.onload = function () { ok(window.L); };
+      sc.onerror = function () { leafletP = null; fail(); };
+      document.head.appendChild(sc);
+    });
+    return leafletP;
+  }
+  function baseMap(L, el, zoom) {
+    var m = L.map(el, { center: CENTER, zoom: zoom, minZoom: 12, maxBounds: BOUNDS, maxBoundsViscosity: .8, scrollWheelZoom: false, tap: true });
+    m.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+    return m;
+  }
+  function pinIcon(L, drop) {
+    return L.divIcon({ className: '', iconSize: [30, 40], iconAnchor: [15, 39], popupAnchor: [0, -34],
+      html: '<svg class="pin' + (drop ? ' pin-drop' : '') + '" viewBox="0 0 30 40"><path d="M15 1C7.3 1 1 7.2 1 14.8 1 25 15 39 15 39s14-14 14-24.2C29 7.2 22.7 1 15 1z" fill="#d89230" stroke="#012147" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#012147"/></svg>' });
+  }
+
+  var pickMap = null, pickMarker = null;
+  var mapBox = document.getElementById('map-box'), mapToggle = document.getElementById('map-toggle');
+  var latIn = document.getElementById('lat'), lngIn = document.getElementById('lng');
+  var mapHint = document.getElementById('map-hint'), mapClear = document.getElementById('map-clear');
+  function setPin(ll) {
+    var L = window.L;
+    latIn.value = ll.lat.toFixed(6); lngIn.value = ll.lng.toFixed(6);
+    if (pickMarker) pickMarker.remove();
+    pickMarker = L.marker(ll, { icon: pinIcon(L, true), keyboard: false }).addTo(pickMap);
+    mapHint.textContent = 'Точка поставлена ✓ Можно передвинуть: нажмите в другом месте.';
+    mapClear.hidden = false;
+    mapToggle.querySelector('small').textContent = 'место отмечено ✓';
+    updateProgress();
+  }
+  function clearPin() {
+    latIn.value = ''; lngIn.value = '';
+    if (pickMarker) { pickMarker.remove(); pickMarker = null; }
+    mapHint.textContent = 'Нажмите на карту там, где нужно что-то сделать.';
+    mapClear.hidden = true;
+    mapToggle.querySelector('small').textContent = 'необязательно, но так точнее';
+  }
+  mapToggle.addEventListener('click', function () {
+    var open = mapBox.hidden;
+    mapBox.hidden = !open;
+    mapToggle.setAttribute('aria-expanded', String(open));
+    if (!open || pickMap) { if (pickMap) pickMap.invalidateSize(); return; }
+    loadLeaflet().then(function (L) {
+      pickMap = baseMap(L, 'pick-map', 14);
+      pickMap.on('click', function (e) { setPin(e.latlng); });
+    }).catch(function () { mapHint.textContent = 'Карта не загрузилась. Ничего страшного: достаточно описать место словами.'; });
+  });
+  mapClear.addEventListener('click', clearPin);
+  document.getElementById('map-geo').addEventListener('click', function () {
+    if (!navigator.geolocation || !pickMap) return;
+    mapHint.textContent = 'Определяем местоположение…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var ll = window.L.latLng(pos.coords.latitude, pos.coords.longitude);
+      if (!window.L.latLngBounds(BOUNDS).contains(ll)) { mapHint.textContent = 'Похоже, вы сейчас не в Комрате. Нажмите на карту вручную.'; return; }
+      pickMap.setView(ll, 17); setPin(ll);
+    }, function () { mapHint.textContent = 'Не удалось определить место. Нажмите на карту вручную.'; }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+
+  var ideasMap = null, ideasLayer = null;
+  function renderIdeasMap() {
+    var pts = IDEAS.filter(function (it) { return it.lat && it.lng; });
+    var el = document.getElementById('ideas-map');
+    if (!pts.length) { el.hidden = true; return; }
+    el.hidden = false;
+    loadLeaflet().then(function (L) {
+      if (!ideasMap) ideasMap = baseMap(L, el, 13);
+      if (ideasLayer) ideasLayer.remove();
+      ideasLayer = L.layerGroup().addTo(ideasMap);
+      var b = [];
+      pts.forEach(function (it) {
+        var pop = document.createElement('div'), h = document.createElement('b'), t = document.createElement('span');
+        h.textContent = it.place || ''; t.textContent = it.text || '';
+        pop.appendChild(h); pop.appendChild(t);
+        L.marker([it.lat, it.lng], { icon: pinIcon(L, false) }).bindPopup(pop).addTo(ideasLayer);
+        b.push([it.lat, it.lng]);
+      });
+      if (b.length > 1) ideasMap.fitBounds(b, { padding: [30, 30], maxZoom: 16 }); else ideasMap.setView(b[0], 16);
+    }).catch(function () { el.hidden = true; });
+  }
+
+  /* ---------- Прогресс заполнения и галочки у полей ---------- */
+  var REQ = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+  var prog = document.getElementById('prog'), progT = document.getElementById('prog-t');
+  function updateProgress() {
+    var n = 0;
+    REQ.forEach(function (el) {
+      var good = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+      if (good) n++;
+      var lab = el.closest('.f');
+      if (lab) lab.classList.toggle('ok', good);
+    });
+    prog.style.width = Math.round(n / REQ.length * 100) + '%';
+    progT.textContent = n === REQ.length ? 'Всё заполнено — можно отправлять ✓' : 'Заполнено ' + n + ' из ' + REQ.length;
+  }
+  form.addEventListener('input', updateProgress);
+  updateProgress();
+  form.addEventListener('change', updateProgress);
+
+  /* ---------- Плавное появление блоков и счётчик ---------- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    Array.prototype.forEach.call(document.querySelectorAll('main section:not(#form), .after, .sub-box'), function (el) { el.classList.add('reveal'); io.observe(el); });
+  }
+  function countUp(el, to) {
+    var from = +el.textContent || 0;
+    if (reduce || from === to) { el.textContent = to; return; }
+    var t0c = null;
+    function step(ts) {
+      if (!t0c) t0c = ts;
+      var k = Math.min(1, (ts - t0c) / 900), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Подписка: имя бота приходит от бэкенда ---------- */
+  function setupSubscribe(bot) {
+    if (!bot || !/^[A-Za-z0-9_]{5,32}$/.test(bot)) return;
+    document.getElementById('sub-link').href = 'https://t.me/' + bot + '?start=site';
+    document.getElementById('sub-box').hidden = false;
   }
 
   function setupShare() {
@@ -555,7 +779,7 @@ var T = {
       li.appendChild(pl); li.appendChild(w); list.appendChild(li);
     });
     var n = IDEAS_TOTAL == null ? IDEAS.length : IDEAS_TOTAL;
-    document.getElementById('count').textContent = n;
+    countUp(document.getElementById('count'), n);
     document.querySelector('.count').hidden = n === 0;
     document.getElementById('ideas-empty').hidden = IDEAS.length > 0;
   }
