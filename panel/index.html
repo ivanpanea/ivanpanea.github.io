@@ -145,7 +145,8 @@
 
   /* Понятные названия для кнопок (data-track) и страниц. Неизвестные показываются как есть. */
   var LABEL = {
-    '/': 'Главная', '/budget/': 'Народный бюджет', '/budget/kak-ustroen/': 'Бюджет простыми словами', '/test/': 'Тестовая страница',
+    '/': 'Главная', '/index.html': 'Главная', '/budget/': 'Народный бюджет', '/budget': 'Народный бюджет', '/budget/index.html': 'Народный бюджет',
+    '/budget/kak-ustroen/': 'Бюджет простыми словами', '/budget/kak-ustroen': 'Бюджет простыми словами', '/test/': 'Тестовая страница', '/panel/': 'Панель (вы)',
     'budget-banner': 'Главная: баннер «Народный бюджет»', 'tile-problem': 'Главная: плитка «Сообщить о проблеме»',
     'tile-budget': 'Главная: плитка «Народный бюджет»', 'tile-explain': 'Главная: плитка «Бюджет простыми словами»', 'tile-follow': 'Главная: плитка «Получать новости»',
     'nav-problem': 'Меню: Обращение', 'nav-budget': 'Меню: Народный бюджет', 'nav-map': 'Меню: Карта', 'nav-program': 'Меню: Работа в совете',
@@ -293,13 +294,19 @@
     cols($('ch-forms'), fillDays(f.byDay || {}), true, 'заявок');
 
     var hits = Array.isArray(g.hits) ? g.hits : [];
-    rows($('pages'), hits.filter(function (h) { return !h.event; }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; }), 12);
+    var pg = {};
+    hits.filter(function (h) { return !h.event; }).forEach(function (h) { var nm = label(h.path, h.title); pg[nm] = (pg[nm] || 0) + h.n; });
+    rows($('pages'), Object.keys(pg).map(function (k) { return { name: k, n: pg[k] }; }).sort(function (a, b) { return b.n - a.n; }), 12);
     var clicks = hits.filter(function (h) { return h.event && !/^seen-/.test(h.path); }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; });
     rows($('clicks'), clicks, 12);
     $('clicks-more').hidden = clicks.length <= 12;
     $('clicks-more').onclick = function () { rows($('clicks'), clicks); $('clicks-more').hidden = true; };
     rows($('seen'), hits.filter(function (h) { return h.event && /^seen-/.test(h.path); }).map(function (h) { return { name: label(h.path, h.title), n: h.n }; }), 20);
-    rows($('refs'), (Array.isArray(g.refs) ? g.refs : []).map(function (r) { return { name: r.name, n: r.n }; }), 12);
+    var REF = { 'ig': 'Instagram', 'instagram.com': 'Instagram', 'l.instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook',
+      'lm.facebook.com': 'Facebook', 't.me': 'Telegram', 'web.telegram.org': 'Telegram', 'tiktok.com': 'TikTok', 'www.tiktok.com': 'TikTok', 'google.com': 'Google', 'Google': 'Google', '(напрямую)': 'Напрямую / из мессенджеров (Viber, WhatsApp)' };
+    var refMap = {};
+    (Array.isArray(g.refs) ? g.refs : []).forEach(function (r) { var nm = REF[r.name] || r.name; refMap[nm] = (refMap[nm] || 0) + r.n; });
+    rows($('refs'), Object.keys(refMap).map(function (k) { return { name: k, n: refMap[k] }; }).sort(function (a, b) { return b.n - a.n; }), 12);
     rows($('systems'), Array.isArray(g.systems) ? g.systems : [], 6);
     rows($('locations'), Array.isArray(g.locations) ? g.locations : [], 8);
 
